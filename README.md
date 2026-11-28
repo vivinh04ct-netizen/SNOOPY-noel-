@@ -1,8 +1,8 @@
-
+<!DOCTYPE html>
 <html lang="vi">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 		<title>Snoopy Giáng Sinh & Vũ Trụ Artemis II (1 - 101 Tuổi)</title>
 		<script src="https://cdn.tailwindcss.com"></script>
 		<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -18,14 +18,16 @@
 				padding: 0;
 				width: 100%;
 				height: 100%;
+				height: 100dvh;
 				overflow: hidden;
 				background: #030712;
 				}
 				/* Responsive safe wrapper so HUD & drawer never overlap or clip on mobile/desktop */
 				#appViewport {
 				position: relative;
-				width: 100vw;
-				height: 100vh;
+				width: 100%;
+				height: 100%;
+				height: 100dvh;
 				overflow: hidden;
 				}
 				#gameCanvas {
@@ -91,9 +93,9 @@
 				#leftToolbarDrawer {
 				position: fixed;
 				left: 0;
-				top: 54%;
+				top: 56%;
 				transform: translate3d(0, -50%, 0);
-				max-height: calc(100vh - 128px);
+				max-height: calc(100dvh - 120px);
 				transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 				will-change: transform;
 				}
@@ -125,9 +127,9 @@
 			<canvas id="gameCanvas"></canvas>
 
 			<!-- Optional Portrait-to-Landscape Helper (does not block play) -->
-			<div id="rotateHintBanner" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-30 glass-panel border-amber-400/70 bg-slate-950/90 text-amber-200 px-3 py-1 rounded-full text-[11px] font-bold items-center gap-2 shadow-lg whitespace-nowrap">
-				<span>🔄 Xoay ngang điện thoại để ngắm toàn cảnh rộng nhất!</span>
-				<button type="button" onclick="requestLandscapeLock()" class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px] font-black">Xoay ngang</button>
+			<div id="rotateHintBanner" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-30 glass-panel border-amber-400/70 bg-slate-950/90 text-amber-200 px-3 py-1 rounded-full text-[11px] font-bold items-center gap-2 shadow-lg whitespace-nowrap max-w-[92vw]">
+				<span class="truncate">🔄 Xoay ngang điện thoại để ngắm toàn cảnh rộng nhất!</span>
+				<button type="button" onclick="requestLandscapeLock()" class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px] font-black shrink-0">Xoay ngang</button>
 			</div>
 
 			<!-- Fade-to-dark overlay for Artemis II rocket launch & moon transition -->
@@ -139,10 +141,10 @@
 			</div>
 
 			<!-- Proximity Interaction Floating Button -->
-			<div id="proximityActionContainer" class="fixed z-20 pointer-events-none hidden" style="left: 50%; top: 50%;">
-				<button id="proximityActionBtn" class="proximity-btn pointer-events-auto glass-panel border-amber-300/85 bg-slate-900/95 hover:bg-amber-400 hover:text-slate-950 text-amber-200 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold shadow-2xl flex items-center gap-2 whitespace-nowrap cursor-pointer">
-					<span id="proxIcon" class="text-lg">✨</span>
-					<span id="proxLabel">Tương tác</span>
+			<div id="proximityActionContainer" class="fixed z-20 pointer-events-none hidden max-w-[78vw]" style="left: 50%; top: 50%;">
+				<button id="proximityActionBtn" class="proximity-btn pointer-events-auto glass-panel border-amber-300/85 bg-slate-900/95 hover:bg-amber-400 hover:text-slate-950 text-amber-200 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-[11px] sm:text-sm font-extrabold shadow-2xl flex items-center gap-1.5 sm:gap-2 cursor-pointer max-w-full">
+					<span id="proxIcon" class="text-base sm:text-lg shrink-0">✨</span>
+					<span id="proxLabel" class="truncate">Tương tác</span>
 				</button>
 			</div>
 
@@ -150,9 +152,9 @@
 			<div id="topHud" class="fixed top-0 left-0 right-0 z-20 p-1.5 sm:p-2.5 pointer-events-none flex flex-col gap-1.5">
 				<div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
 					<!-- Snoopy Age (1 -> 101) & EXP -->
-					<div class="glass-panel rounded-2xl px-2.5 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-2 pointer-events-auto shadow-lg">
-						<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center shadow-inner overflow-hidden shrink-0">
-							<svg viewBox="0 0 100 100" class="w-7 h-7">
+					<div class="glass-panel rounded-2xl px-2 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-2 pointer-events-auto shadow-lg">
+						<div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center shadow-inner overflow-hidden shrink-0">
+							<svg viewBox="0 0 100 100" class="w-6 h-6 sm:w-7 sm:h-7">
 								<path d="M22,48 C15,48 12,56 18,61 C24,66 36,68 50,65 C62,62 72,54 72,42 C72,26 56,18 42,22 C32,25 27,36 25,46 Z" fill="#fff" stroke="#111" stroke-width="4.5"/>
 								<ellipse cx="18" cy="51" rx="6.5" ry="5.2" fill="#111"/>
 								<circle cx="16" cy="49" r="1.6" fill="#fff"/>
@@ -161,10 +163,10 @@
 								<path d="M26,58 Q38,63 47,55" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
 							</svg>
 						</div>
-						<div class="min-w-[96px] sm:min-w-[130px]">
-							<div class="flex items-center justify-between text-[11px] sm:text-xs font-extrabold">
+						<div class="min-w-[88px] sm:min-w-[130px]">
+							<div class="flex items-center justify-between text-[10px] sm:text-xs font-extrabold gap-1">
 								<span class="text-amber-300">SNOOPY</span>
-								<span id="ageDisplay" class="bg-red-600 text-white px-1.5 py-0.5 rounded-full text-[10px]">1 Tuổi</span>
+								<span id="ageDisplay" class="bg-red-600 text-white px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] whitespace-nowrap">1 Tuổi</span>
 							</div>
 							<div class="w-full h-1.5 bg-slate-700/90 rounded-full mt-1 overflow-hidden">
 								<div id="expBar" class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300" style="width: 10%;"></div>
@@ -177,49 +179,49 @@
 					</div>
 
 					<!-- Survival Bars -->
-					<div class="glass-panel rounded-2xl px-2 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-2 sm:gap-3.5 pointer-events-auto shadow-lg">
-						<div class="flex flex-col items-center min-w-[40px] sm:min-w-[52px]">
-							<div class="flex items-center gap-0.5 text-[11px] sm:text-xs font-bold text-orange-300">
+					<div class="glass-panel rounded-2xl px-2 py-1 sm:px-3.5 sm:py-1.5 flex items-center gap-1.5 sm:gap-3.5 pointer-events-auto shadow-lg">
+						<div class="flex flex-col items-center min-w-[36px] sm:min-w-[52px]">
+							<div class="flex items-center gap-0.5 text-[10px] sm:text-xs font-bold text-orange-300">
 								<span>🍗</span>
 								<span id="hungerVal">80%</span>
 							</div>
 							<div class="w-full h-1.5 bg-slate-700 rounded-full mt-0.5 overflow-hidden">
 								<div id="hungerBar" class="h-full bg-orange-400 transition-all duration-300" style="width: 80%;"></div>
 							</div>
-							<span class="text-[9px] text-slate-300">Độ no</span>
+							<span class="text-[8px] sm:text-[9px] text-slate-300">Độ no</span>
 						</div>
 
-						<div class="flex flex-col items-center min-w-[40px] sm:min-w-[52px]">
-							<div class="flex items-center gap-0.5 text-[11px] sm:text-xs font-bold text-sky-300">
+						<div class="flex flex-col items-center min-w-[36px] sm:min-w-[52px]">
+							<div class="flex items-center gap-0.5 text-[10px] sm:text-xs font-bold text-sky-300">
 								<span>💤</span>
 								<span id="energyVal">85%</span>
 							</div>
 							<div class="w-full h-1.5 bg-slate-700 rounded-full mt-0.5 overflow-hidden">
 								<div id="energyBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 85%;"></div>
 							</div>
-							<span class="text-[9px] text-slate-300">Giấc ngủ</span>
+							<span class="text-[8px] sm:text-[9px] text-slate-300">Giấc ngủ</span>
 						</div>
 
-						<div class="flex flex-col items-center min-w-[40px] sm:min-w-[52px]">
-							<div class="flex items-center gap-0.5 text-[11px] sm:text-xs font-bold text-pink-300">
+						<div class="flex flex-col items-center min-w-[36px] sm:min-w-[52px]">
+							<div class="flex items-center gap-0.5 text-[10px] sm:text-xs font-bold text-pink-300">
 								<span>❤️</span>
 								<span id="happyVal">90%</span>
 							</div>
 							<div class="w-full h-1.5 bg-slate-700 rounded-full mt-0.5 overflow-hidden">
 								<div id="happyBar" class="h-full bg-pink-400 transition-all duration-300" style="width: 90%;"></div>
 							</div>
-							<span class="text-[9px] text-slate-300">Vui vẻ</span>
+							<span class="text-[8px] sm:text-[9px] text-slate-300">Vui vẻ</span>
 						</div>
 
-						<div class="flex flex-col items-center min-w-[40px] sm:min-w-[52px]">
-							<div class="flex items-center gap-0.5 text-[11px] sm:text-xs font-bold text-teal-300">
+						<div class="flex flex-col items-center min-w-[36px] sm:min-w-[52px]">
+							<div class="flex items-center gap-0.5 text-[10px] sm:text-xs font-bold text-teal-300">
 								<span>✨</span>
 								<span id="cleanVal">92%</span>
 							</div>
 							<div class="w-full h-1.5 bg-slate-700 rounded-full mt-0.5 overflow-hidden">
 								<div id="cleanBar" class="h-full bg-teal-400 transition-all duration-300" style="width: 92%;"></div>
 							</div>
-							<span class="text-[9px] text-slate-300">Sạch sẽ</span>
+							<span class="text-[8px] sm:text-[9px] text-slate-300">Sạch sẽ</span>
 						</div>
 					</div>
 
@@ -227,14 +229,14 @@
 					<div class="glass-panel rounded-2xl px-2 py-1 sm:px-3 sm:py-1.5 flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto shadow-lg">
 						<button type="button" onclick="openAccountModal()" id="btnAccountBadge" class="flex items-center gap-1 bg-indigo-900/70 hover:bg-indigo-800 border border-indigo-400/50 px-2 py-1 rounded-xl text-[10px] sm:text-xs font-extrabold text-indigo-200 cursor-pointer" title="Tài khoản & Lưu trữ">
 							<span>👤</span>
-							<span id="accountBadgeName">Khách</span>
+							<span id="accountBadgeName" class="max-w-[64px] truncate">Khách</span>
 						</button>
 
 						<div class="flex items-center gap-1 bg-slate-900/80 px-2 py-1 rounded-xl border border-slate-700">
 							<span id="clockIcon" class="text-xs sm:text-sm">☀️</span>
 							<div>
-								<div id="clockTime" class="text-[11px] sm:text-xs font-extrabold text-emerald-300 leading-none">08:00</div>
-								<div id="dayDisplay" class="text-[9px] text-slate-400 leading-none mt-0.5">Ngày 1</div>
+								<div id="clockTime" class="text-[10px] sm:text-xs font-extrabold text-emerald-300 leading-none">08:00</div>
+								<div id="dayDisplay" class="text-[8px] sm:text-[9px] text-slate-400 leading-none mt-0.5">Ngày 1</div>
 							</div>
 							<button id="btnFastTime" title="Tua nhanh thời gian" class="ml-0.5 text-[10px] bg-slate-800 hover:bg-slate-700 px-1 py-0.5 rounded text-amber-300 font-bold">⏩</button>
 						</div>
@@ -250,20 +252,20 @@
 				</div>
 
 				<!-- Hungry / Sleep Warning Banners -->
-				<div id="hungerAlertBanner" class="hidden mx-auto glass-panel border-orange-400 bg-orange-950/95 text-orange-200 px-3.5 py-1 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto">
-					<span>🍗 Gâu gâu! Snoopy đang đói bụng lắm rồi! Hãy cho Snoopy ăn tại Bàn ăn nhé!</span>
-					<button onclick="openDiningTableModal()" class="bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full text-xs font-extrabold hover:bg-amber-300">Cho ăn ngay</button>
+				<div id="hungerAlertBanner" class="hidden mx-auto max-w-[94vw] glass-panel border-orange-400 bg-orange-950/95 text-orange-200 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto">
+					<span class="truncate">🍗 Gâu gâu! Snoopy đang đói bụng lắm rồi!</span>
+					<button onclick="openDiningTableModal()" class="bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold hover:bg-amber-300 shrink-0">Cho ăn ngay</button>
 				</div>
 
-				<div id="sleepAlertBanner" class="hidden mx-auto glass-panel border-amber-400 bg-indigo-950/95 text-amber-200 px-3.5 py-1 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto animate-bounce">
-					<span>🌙 Đã tối (21:00) hoặc Snoopy đã buồn ngủ! Hãy đưa Snoopy về Phòng ngủ!</span>
-					<button onclick="switchScene(1)" class="bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full text-xs font-extrabold hover:bg-amber-300">Về Phòng Ngủ</button>
+				<div id="sleepAlertBanner" class="hidden mx-auto max-w-[94vw] glass-panel border-amber-400 bg-indigo-950/95 text-amber-200 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto animate-bounce">
+					<span class="truncate">🌙 Đã tối (21:00) hoặc Snoopy đã buồn ngủ!</span>
+					<button onclick="switchScene(1)" class="bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold hover:bg-amber-300 shrink-0">Về Phòng Ngủ</button>
 				</div>
 			</div>
 
 			<!-- ==================== LEFT SLIDE-OUT TOOLBAR WITH TRIANGLE BUTTON (▶ / ◀) ==================== -->
 			<div id="leftToolbarDrawer" class="z-30 flex items-center pointer-events-none">
-				<div class="pointer-events-auto glass-panel border-l-0 border-amber-400/45 bg-slate-950/92 rounded-r-3xl p-2 shadow-2xl flex flex-col gap-1 max-h-[calc(100vh-134px)] overflow-y-auto w-[154px] sm:w-[178px]">
+				<div class="pointer-events-auto glass-panel border-l-0 border-amber-400/45 bg-slate-950/92 rounded-r-3xl p-2 shadow-2xl flex flex-col gap-1 max-h-[calc(100dvh-124px)] overflow-y-auto w-[154px] sm:w-[178px]">
 					<div class="flex items-center justify-between px-1">
 						<span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Khu Vực (8 Cảnh)</span>
 						<span id="currentSceneBadge" class="text-[10px] font-bold text-emerald-300 truncate max-w-[68px]">Ngoài trời</span>
@@ -404,14 +406,14 @@
 			</div>
 
 			<!-- Toast Notification Container -->
-			<div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-1"></div>
+			<div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-1 max-w-[92vw]"></div>
 		</div>
 
 		<!-- ==================== MODALS ==================== -->
 
 		<!-- ACCOUNT LOGIN / REGISTER & CLOUD-LIKE LOCAL SAVE MODAL -->
 		<div id="accountModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-			<div class="glass-panel bg-slate-900/95 border-cyan-400/50 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-cyan-400/50 rounded-3xl w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-2xl">
 				<div class="px-4 py-3 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-cyan-900/80 to-indigo-900/70">
 					<div class="flex items-center gap-2">
 						<span class="text-2xl">🔐</span>
@@ -424,11 +426,11 @@
 				</div>
 
 				<div class="p-4 space-y-3">
-					<div id="accountStatusBox" class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 text-xs flex items-center justify-between">
+					<div id="accountStatusBox" class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 text-xs flex items-center justify-between gap-2">
 						<div>
 							Trạng thái: <b id="accountCurrentUserLabel" class="text-amber-300">Chưa đăng nhập (Khách)</b>
 						</div>
-						<button type="button" onclick="saveAccountProgress(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-[11px] font-extrabold">💾 Lưu ngay</button>
+						<button type="button" onclick="saveAccountProgress(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0">💾 Lưu ngay</button>
 					</div>
 
 					<div class="space-y-2">
@@ -450,7 +452,7 @@
 
 		<!-- WARDROBE, OUTFITS & MAKEUP STUDIO MODAL -->
 		<div id="wardrobeModal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-			<div class="glass-panel bg-slate-900/95 border-fuchsia-400/50 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-fuchsia-400/50 rounded-3xl w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="px-4 py-3 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-fuchsia-900/80 to-indigo-900/70">
 					<div class="flex items-center gap-2.5">
 						<span class="text-2xl">👗</span>
@@ -465,7 +467,7 @@
 				<div class="p-3 sm:p-4 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
 					<div class="md:col-span-5 bg-slate-800/80 border border-slate-700 rounded-2xl p-3 flex flex-col items-center justify-between">
 						<div class="text-xs font-extrabold text-amber-300 mb-1">✨ Xem Trước Snoopy</div>
-						<canvas id="wardrobePreviewCanvas" width="260" height="230" class="rounded-2xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-800 border border-slate-600"></canvas>
+						<canvas id="wardrobePreviewCanvas" width="260" height="230" class="rounded-2xl bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-800 border border-slate-600 max-w-full"></canvas>
 						<div class="w-full grid grid-cols-3 gap-1.5 mt-2">
 							<button onclick="clearOutfit()" class="py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">Tháo đồ</button>
 							<button onclick="clearMakeup()" class="py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">Tẩy trang</button>
@@ -480,7 +482,7 @@
 							<button onclick="switchWardrobeTab('makeup')" id="wTab_makeup" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200">💄 Trang Điểm (Son & Màu)</button>
 						</div>
 
-						<div id="wardrobeContentArea" class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3 max-h-[52vh] overflow-y-auto space-y-3"></div>
+						<div id="wardrobeContentArea" class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3 max-h-[52dvh] overflow-y-auto space-y-3"></div>
 					</div>
 				</div>
 			</div>
@@ -488,7 +490,7 @@
 
 		<!-- JEWELRY, TOYS, ROCKET BOOSTER & STYLE SHOP MODAL -->
 		<div id="styleShopModal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-amber-400/50 rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-amber-400/50 rounded-3xl w-full max-w-4xl max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-4 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-amber-900/80 to-purple-900/70">
 					<div class="flex items-center gap-2.5">
 						<span class="text-2xl">🎅</span>
@@ -509,7 +511,7 @@
 
 		<!-- CLOSE-UP DINING TABLE MODAL -->
 		<div id="diningModal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-			<div class="glass-panel bg-slate-900/95 border-amber-400/50 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-amber-400/50 rounded-3xl w-full max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="px-4 py-3 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-red-900/75 to-amber-900/55">
 					<div class="flex items-center gap-2.5">
 						<span class="text-2xl">🍽️</span>
@@ -522,16 +524,16 @@
 				</div>
 
 				<div class="relative w-full bg-amber-950/40 flex flex-col items-center justify-center">
-					<canvas id="diningCanvas" width="720" height="360" class="w-full max-h-[54vh] block cursor-grab active:cursor-grabbing touch-none"></canvas>
-					<div id="diningHintBanner" class="absolute top-2.5 left-1/2 -translate-x-1/2 bg-slate-950/80 border border-amber-400/50 px-3.5 py-1 rounded-full text-xs font-extrabold text-amber-200 shadow-lg pointer-events-none whitespace-nowrap">
+					<canvas id="diningCanvas" width="720" height="360" class="w-full max-h-[52dvh] block cursor-grab active:cursor-grabbing touch-none"></canvas>
+					<div id="diningHintBanner" class="absolute top-2.5 left-1/2 -translate-x-1/2 bg-slate-950/80 border border-amber-400/50 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold text-amber-200 shadow-lg pointer-events-none whitespace-nowrap max-w-[92vw] truncate">
 						👇 Chọn một món ăn bên dưới để bày lên đĩa!
 					</div>
 				</div>
 
 				<div class="p-3 bg-slate-950/85 border-t border-slate-700">
-					<div class="flex items-center justify-between mb-2">
+					<div class="flex items-center justify-between mb-2 gap-2">
 						<span class="text-xs font-extrabold text-amber-300">🍱 Khay món ăn của bạn (Bấm để bày ra đĩa):</span>
-						<button onclick="closeDiningTableModal(); switchScene(2); openKitchenModal();" class="text-[11px] bg-orange-500 hover:bg-orange-400 text-slate-950 font-extrabold px-2.5 py-1 rounded-lg">👨‍🍳 Vào Bếp Nấu Thêm</button>
+						<button onclick="closeDiningTableModal(); switchScene(2); openKitchenModal();" class="text-[11px] bg-orange-500 hover:bg-orange-400 text-slate-950 font-extrabold px-2.5 py-1 rounded-lg shrink-0">👨‍🍳 Vào Bếp Nấu Thêm</button>
 					</div>
 					<div id="diningInventoryList" class="flex items-center gap-2 overflow-x-auto pb-1 min-h-[54px]"></div>
 				</div>
@@ -540,7 +542,7 @@
 
 		<!-- FRIDGE & KITCHEN COOKING MODAL -->
 		<div id="kitchenModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-amber-500/40 rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-amber-500/40 rounded-3xl w-full max-w-4xl max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-4 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-red-900/60 to-amber-900/40">
 					<div class="flex items-center gap-2">
 						<span class="text-2xl">👨‍🍳</span>
@@ -563,7 +565,7 @@
 
 					<div class="md:col-span-7 bg-slate-800/70 rounded-2xl p-3 border border-slate-700">
 						<h3 class="text-sm font-extrabold text-orange-300 mb-2">🍳 Công Thức Nấu Ăn (12 Món)</h3>
-						<div id="recipeList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[52vh] overflow-y-auto pr-1"></div>
+						<div id="recipeList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[52dvh] overflow-y-auto pr-1"></div>
 					</div>
 				</div>
 			</div>
@@ -571,7 +573,7 @@
 
 		<!-- SUPERMARKET SHELF MODAL -->
 		<div id="shopModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-emerald-500/40 rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-emerald-500/40 rounded-3xl w-full max-w-4xl max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-4 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-emerald-900/80 to-red-900/60">
 					<div class="flex items-center gap-2.5">
 						<span class="text-2xl">🛍️</span>
@@ -617,7 +619,7 @@
 
 		<!-- GARDEN PLANTING MODAL -->
 		<div id="gardenModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-lime-500/40 rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-lime-500/40 rounded-3xl w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-4 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-lime-900/60 to-emerald-900/60">
 					<div class="flex items-center gap-2">
 						<span class="text-2xl">🌻</span>
@@ -640,7 +642,7 @@
 
 		<!-- QUESTS MODAL -->
 		<div id="questModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-red-500/40 rounded-3xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-red-500/40 rounded-3xl w-full max-w-xl max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-4 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-red-900/70 to-amber-900/50">
 					<div class="flex items-center gap-2">
 						<span class="text-2xl">📜</span>
@@ -657,7 +659,7 @@
 
 		<!-- MINIGAMES HUB MODAL -->
 		<div id="minigameModal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-			<div class="glass-panel bg-slate-900/95 border-indigo-500/40 rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+			<div class="glass-panel bg-slate-900/95 border-indigo-500/40 rounded-3xl w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
 				<div class="p-3.5 border-b border-slate-700 flex items-center justify-between bg-gradient-to-r from-indigo-900/70 to-purple-900/50">
 					<div class="flex items-center gap-2">
 						<span class="text-2xl">🎮</span>
@@ -682,7 +684,7 @@
 					<button onclick="startMinigame('memory')" id="tabMg_memory" class="mg-tab px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-700 text-slate-200">🃏 Lật Thẻ</button>
 				</div>
 
-				<div id="minigameBody" class="p-4 flex-1 overflow-y-auto flex flex-col items-center justify-center min-h-[340px]"></div>
+				<div id="minigameBody" class="p-4 flex-1 overflow-y-auto flex flex-col items-center justify-center min-h-[320px]"></div>
 			</div>
 		</div>
 
@@ -1348,18 +1350,42 @@
 			let W = window.innerWidth;
 			let H = window.innerHeight;
 
+			function getViewportSize() {
+			if (window.visualViewport) {
+			return {
+			w: Math.round(window.visualViewport.width),
+			h: Math.round(window.visualViewport.height)
+			};
+			}
+			return {
+			w: window.innerWidth,
+			h: window.innerHeight
+			};
+			}
+
 			function resizeCanvas() {
-			W = window.innerWidth;
-			H = window.innerHeight;
+			const vp = getViewportSize();
+			W = Math.max(280, vp.w);
+			H = Math.max(240, vp.h);
 			canvas.width = W;
 			canvas.height = H;
-			if (state.snoopy.x > W - 50) state.snoopy.x = W * 0.5;
+			const viewportEl = document.getElementById('appViewport');
+			if (viewportEl) {
+			viewportEl.style.width = W + 'px';
+			viewportEl.style.height = H + 'px';
+			}
+			if (state.snoopy.x > W - 36) state.snoopy.x = W * 0.5;
+			if (state.snoopy.x < 36) state.snoopy.x = W * 0.42;
 			}
 			window.addEventListener('resize', resizeCanvas);
+			if (window.visualViewport) {
+			window.visualViewport.addEventListener('resize', resizeCanvas);
+			}
 			resizeCanvas();
 
 			function getGroundY() {
-			return H - Math.max(52, Math.min(78, H * 0.095));
+			const padBottom = H < 420 ? Math.max(40, H * 0.11) : Math.max(52, Math.min(78, H * 0.095));
+			return H - padBottom;
 			}
 
 			const snowflakes = Array.from({ length: 95 }, () => ({
@@ -1919,7 +1945,8 @@ function updateAndDrawFireworks() {
 			return;
 			}
 
-			const baseScale = Math.min(1.18, 0.92 + (state.age / 101) * 0.24);
+			const screenScale = H < 420 ? 0.85 : 1.0;
+			const baseScale = screenScale * Math.min(1.18, 0.92 + (state.age / 101) * 0.24);
 			ctx.scale(-s.dir * baseScale, baseScale);
 
 			const breath = Math.sin(Date.now() * 0.004) * 1.4;
@@ -2096,7 +2123,6 @@ function updateAndDrawFireworks() {
 			ctx.strokeStyle = '#0d0d0d';
 			ctx.lineWidth = 3.8;
 			if (s.bonkAnimTimer > 0) {
-			// Cute squeezed "O" / dizzy cute expression when tapped on face
 			ctx.beginPath();
 			ctx.moveTo(-11, -33); ctx.lineTo(-4, -29);
 			ctx.moveTo(-11, -29); ctx.lineTo(-4, -33);
@@ -2122,7 +2148,6 @@ function updateAndDrawFireworks() {
 			ctx.strokeStyle = '#0d0d0d';
 			ctx.lineWidth = 3.2;
 			if (s.bonkAnimTimer > 0) {
-			// Cute small "o" mouth
 			ctx.beginPath();
 			ctx.arc(-13, -6, 3.8, 0, Math.PI * 2);
 			ctx.stroke();
@@ -4257,63 +4282,78 @@ proxBtn.addEventListener('click', () => {
       candidate = { x: W * 0.68, y: groundY - 115, icon: '🍽️', label: 'Ngồi Bàn Ăn (Góc cận)', fn: () => openDiningTableModal() };
     }
   } else if (state.scene === 3) {
-    if (sx >= W * 0.18 && sx <= W * 0.78) {
-			candidate = { x: sx, y: groundY - 115, icon: '🌱', label: 'Chăm sóc vườn', fn: () => openGardenModal() };
-			}
-			} else if (state.scene === 4) {
-			if (Math.abs(sx - W * 0.24) < 95) {
-      candidate = { x: W * 0.24, y: groundY - 210, icon: '🛍️', label: 'Xem kệ đồ ăn', fn: () => openShopModal() };
-    } else if (Math.abs(sx - W * 0.52) < 95) {
-      candidate = { x: W * 0.52, y: groundY - 210, icon: '🛒', label: 'Mua nguyên liệu', fn: () => openShopModal() };
+    if (sx >= W * 0.18 && sx <= W * 0.82) {
+      candidate = { x: sx, y: groundY - 95, icon: '🌱', label: 'Trồng / Tưới / Thu hoạch', fn: () => openGardenModal() };
+    }
+  } else if (state.scene === 4) {
+    if (sx < W * 0.66) {
+      candidate = { x: sx, y: groundY - 125, icon: '🛒', label: 'Mở Kệ Hàng Siêu Thị', fn: () => openShopModal() };
+    } else if (Math.abs(sx - W * 0.74) < 75) {
+      candidate = { x: W * 0.74, y: groundY - 115, icon: '💰', label: 'Quầy Thu Ngân Nola', fn: () => openShopModal() };
     }
   } else if (state.scene === 5) {
     if (Math.abs(sx - W * 0.25) < 85) {
-      candidate = { x: W * 0.25, y: groundY - 215, icon: '👔', label: 'Mở Tủ Đồ & Thay Đồ', fn: () => openWardrobeModal('outfits') };
+      candidate = { x: W * 0.25, y: groundY - 220, icon: '👗', label: 'Mở Tủ Đồ & Trang Điểm', fn: () => openWardrobeModal() };
     } else if (Math.abs(sx - W * 0.56) < 85) {
-      candidate = { x: W * 0.56, y: groundY - 215, icon: '💄', label: 'Bàn Trang Điểm & Son', fn: () => openWardrobeModal('makeup') };
+      candidate = { x: W * 0.56, y: groundY - 215, icon: '💄', label: 'Soi Gương & Trang Điểm', fn: () => { openWardrobeModal(); switchWardrobeTab('makeup'); } };
     } else if (Math.abs(sx - W * 0.78) < 85) {
-      candidate = { x: W * 0.78, y: groundY - 165, icon: '💎', label: 'Shop Đồ Chơi & Trang Sức', fn: () => openStyleShopModal() };
+      candidate = { x: W * 0.78, y: groundY - 175, icon: '💎', label: 'Shop Đồ Chơi & Trang Sức', fn: () => openStyleShopModal() };
     }
   } else if (state.scene === 6) {
-    if (Math.abs(sx - W * 0.66) < 110) {
-      candidate = { x: W * 0.66, y: groundY - 230, icon: '🚀', label: 'Phóng Tên Lửa Artemis II lên Mặt Trăng!', fn: () => launchArtemisToMoon() };
+    if (Math.abs(sx - W * 0.66) < 95) {
+      candidate = { x: W * 0.66, y: groundY - 165, icon: '🚀', label: 'Phóng tên lửa Artemis II!', fn: () => launchArtemisToMoon() };
     }
   } else if (state.scene === 7) {
     if (Math.abs(sx - W * 0.48) < 75) {
       candidate = {
         x: W * 0.48,
-        y: groundY - 95,
+        y: groundY - 110,
         icon: '👽',
-        label: 'Trò chuyện với Người Ngoài Hành Tinh (+3 Nola)',
+        label: 'Bắt tay Người Ngoài Hành Tinh (+5 Nola)',
         fn: () => {
-          state.coins += 3;
-          state.happiness = Math.min(100, state.happiness + 10);
+          state.coins += 5;
+          state.happiness = Math.min(100, state.happiness + 12);
           state.snoopy.playAnimTimer = 45;
           audio.playSfx('win');
-          addExp(15);
-          showToast('👽 "Zorblax chào Snoopy!" Người ngoài hành tinh tặng +3 Nola!');
+          addExp(18);
+          showToast('👽 "Zorg chào Snoopy!" Người ngoài hành tinh tặng +5 Nola!');
           updateHUD();
         }
       };
     } else if (Math.abs(sx - W * 0.64) < 75) {
       candidate = {
         x: W * 0.64,
-        y: groundY - 105,
+        y: groundY - 125,
         icon: '🎅',
-        label: state.boosterParts > 0 ? 'Đã có Tầng đẩy Booster!' : 'Mua Tầng đẩy Booster về Trái Đất (10 Nola)',
-        fn: () => buyMoonBooster()
+        label: state.boosterParts > 0 ? 'Đã có Booster — Bay về Trái Đất!' : 'Mua Tầng Đẩy Booster (10 Nola)',
+        fn: () => {
+          if (state.boosterParts > 0) {
+            returnFromMoonToEarth();
+          } else if (state.coins >= 10) {
+            state.coins -= 10;
+            state.boosterParts += 1;
+            audio.playSfx('coin');
+            showToast('🎅 Đã mua Tầng đẩy Booster! Bấm "Bay về Trái Đất" để trở về!');
+            updateHUD();
+          } else {
+            showToast('❌ Cần 10 Nola để mua Tầng đẩy Booster của Ông già Noel!');
+          }
+        }
       };
-    } else if (Math.abs(sx - W * 0.22) < 95) {
-      candidate = { x: W * 0.22, y: groundY - 95, icon: '🌍', label: 'Bay Tên Lửa Về Trái Đất', fn: () => returnFromMoonToEarth() };
+    } else if (Math.abs(sx - W * 0.22) < 80) {
+      candidate = { x: W * 0.22, y: groundY - 105, icon: '🌍', label: 'Bay về Trái Đất', fn: () => returnFromMoonToEarth() };
     }
   }
 
   if (candidate) {
     currentProximityAction = candidate;
+    const minTopSafe = H < 450 ? 115 : 105;
+    const clampedX = Math.max(85, Math.min(W - 85, candidate.x));
+    const clampedY = Math.max(minTopSafe, Math.min(groundY - 45, candidate.y));
+    proxContainer.style.left = `${clampedX}px`;
+    proxContainer.style.top = `${clampedY}px`;
     proxIcon.textContent = candidate.icon;
     proxLabel.textContent = candidate.label;
-    proxContainer.style.left = Math.max(105, Math.min(W - 105, candidate.x)) + 'px';
-    proxContainer.style.top = Math.max(95, candidate.y) + 'px';
     proxContainer.classList.remove('hidden');
   } else {
     currentProximityAction = null;
@@ -4325,538 +4365,456 @@ function tidyBedroomToys() {
   if (state.messyToys.length === 0) return;
   state.messyToys = [];
   state.toyBoxFull = true;
-  state.happiness = Math.min(100, state.happiness + 8);
+  state.happiness = Math.min(100, state.happiness + 10);
   state.snoopy.playAnimTimer = 45;
   audio.playSfx('win');
-  addExp(15);
-  showToast('📦 Snoopy đã dọn gọn đồ chơi vào hộp rồi! Phòng ngủ ngăn nắp hẳn!');
-  updateHUD();
-}
-
-function buyMoonBooster() {
-  if (state.boosterParts > 0) {
-    showToast('🚀 Bạn đã có Tầng đẩy Booster rồi! Lại tàu đổ bộ để bay về Trái Đất nhé!');
-    return;
-  }
-  if (state.coins < 10) {
-    showToast('❌ Cần 10 Nola để mua Tầng đẩy Booster từ Ông già Noel!');
-    return;
-  }
-  state.coins -= 10;
-  state.boosterParts = 1;
-  audio.playSfx('coin');
-  addExp(20);
-  showToast('🎅 Đã mua Tầng đẩy Booster! Giờ có thể bay về Trái Đất rồi!');
-  updateHUD();
-}
-
-function groomSnoopy() {
-  if (state.isSleeping) {
-    showToast('💤 Snoopy đang ngủ ngon lành!');
-    return;
-  }
-  if (state.scene !== 1) switchScene(1);
-  state.snoopy.x = W * 0.22;
-  state.bathAnimTimer = 95;
-  state.cleanliness = Math.min(100, state.cleanliness + 35);
-  state.muddy = false;
-  state.happiness = Math.min(100, state.happiness + 10);
-  state.snoopy.playAnimTimer = 60;
-  audio.playSfx('bell');
-  addExp(15);
-  spawnHearts(state.snoopy.x, getGroundY() - 90, '🛁');
-  showToast('🛁 Snoopy tắm bọt & chải lông thơm tho sạch bong (+35% Sạch sẽ, +15 EXP)!');
+  addExp(18);
+  showToast('📦 Snoopy đã dọn gọn đồ chơi vào hộp! +18 EXP & +10 Vui vẻ!');
   updateHUD();
 }
 
 /**
  * ============================================================================
- * 9. PHÒNG THAY ĐỒ, TRANG ĐIỂM (BẢNG MÀU) & CỬA HÀNG ĐỒ CHƠI / TRANG SỨC
+ * 9. PHÒNG THAY ĐỒ & TRANG ĐIỂM + CỬA HÀNG ĐỒ CHƠI, TRANG SỨC & BOOSTER
  * ============================================================================
  */
 let currentWardrobeTab = 'outfits';
-let previewRafId = null;
 
-function openWardrobeModal(tab = null) {
-  if (tab) currentWardrobeTab = tab;
+function openWardrobeModal() {
+  if (state.isSleeping) {
+    showToast('💤 Snoopy đang ngủ! Hãy đánh thức trước khi thay đồ nhé.');
+    return;
+  }
   switchWardrobeTab(currentWardrobeTab);
   openModal('wardrobeModal');
-  if (previewRafId) cancelAnimationFrame(previewRafId);
-  drawWardrobePreviewLoop();
+  drawWardrobePreview();
 }
 
 function switchWardrobeTab(tab) {
   currentWardrobeTab = tab;
   ['outfits', 'accessories', 'makeup'].forEach(t => {
-    const el = document.getElementById('wTab_' + t);
+    const btn = document.getElementById('wTab_' + t);
     if (t === tab) {
-      el.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-fuchsia-600 text-white';
+      btn.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-fuchsia-600 text-white';
     } else {
-      el.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200';
+      btn.className = 'flex-1 py-1.5 rounded-xl text-xs font-extrabold bg-slate-700 text-slate-200';
     }
   });
-  renderWardrobeTabContent();
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
-function renderWardrobeTabContent() {
+function renderWardrobeContent() {
   const area = document.getElementById('wardrobeContentArea');
 
   if (currentWardrobeTab === 'outfits') {
     area.innerHTML = `
-      <div class="text-xs font-extrabold text-fuchsia-300 mb-1.5">Chọn trang phục cho Snoopy (Vest, Đầm, Áo dài, Quần, Phi hành gia NASA):</div>
-			<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-				${OUTFITS.map(o => {
-				const owned = state.ownedOutfits.includes(o.id);
-				const active = state.equippedOutfit === o.id;
-				return `
-				<button onclick="selectOutfit('${o.id}')" class="p-2.5 rounded-2xl border text-left transition flex flex-col justify-between ${active ? 'bg-fuchsia-600/35 border-fuchsia-300 ring-2 ring-fuchsia-400' : (owned ? 'bg-slate-900/90 hover:bg-slate-800 border-slate-600' : 'bg-slate-900/50 border-slate-700 opacity-85')}">
-					<div class="flex items-center gap-2">
-						<span class="text-2xl">${o.icon}</span>
-						<div class="leading-tight">
-							<div class="text-xs font-extrabold text-white">${o.name}</div>
-							<div class="text-[10px] ${active ? 'text-amber-300 font-bold' : (owned ? 'text-emerald-300' : 'text-amber-300')}">
-								${active ? '✓ Đang mặc' : (owned ? 'Bấm để mặc' : `Mua ${o.price} Nola`)}
-							</div>
-						</div>
-					</div>
-				</button>
-				`;
-				}).join('')}
-			</div>
-			`;
-			} else if (currentWardrobeTab === 'accessories') {
-			area.innerHTML = `
-			<div class="text-xs font-extrabold text-amber-300 mb-1.5">Chọn Nón lá, Nón Noel, Nơ, Cà vạt, Trang sức & Đồ chơi:</div>
-			<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-				${ACCESSORIES.map(a => {
-				const owned = state.ownedAccessories.includes(a.id);
-				const active = state.equippedAccessory === a.id;
-				return `
-				<button onclick="selectAccessory('${a.id}')" class="p-2.5 rounded-2xl border text-left transition flex flex-col justify-between ${active ? 'bg-amber-500/30 border-amber-300 ring-2 ring-amber-400' : (owned ? 'bg-slate-900/90 hover:bg-slate-800 border-slate-600' : 'bg-slate-900/50 border-slate-700 opacity-85')}">
-					<div class="flex items-center gap-2">
-						<span class="text-2xl">${a.icon}</span>
-						<div class="leading-tight">
-							<div class="text-xs font-extrabold text-white">${a.name}</div>
-							<div class="text-[10px] ${active ? 'text-amber-300 font-bold' : (owned ? 'text-emerald-300' : 'text-amber-300')}">
-								${active ? '✓ Đang dùng' : (owned ? 'Bấm để đeo/cầm' : `Mua ${a.price} Nola`)}
-							</div>
-						</div>
-					</div>
-				</button>
-				`;
-				}).join('')}
-			</div>
-			`;
-			} else {
-			area.innerHTML = `
-			<div class="text-xs font-extrabold text-pink-300 mb-1.5">Bảng Màu Trang Điểm & Son Môi (Đỏ, Vàng, Xanh, Tím • Sáng / Tối / Ấm / Lạnh):</div>
-			<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-				${MAKEUP_COLORS.map(m => {
-				const owned = state.ownedMakeup.includes(m.id);
-				const active = state.equippedMakeup === m.id;
-				return `
-				<button onclick="selectMakeup('${m.id}')" class="p-2.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${active ? 'bg-pink-600/35 border-pink-300 ring-2 ring-pink-400' : 'bg-slate-900/90 hover:bg-slate-800 border-slate-600'}">
-					<span class="w-7 h-7 rounded-full border-2 border-white/80 shrink-0 flex items-center justify-center text-[10px] font-black" style="background: ${m.hex || '#334155'}">
-						${m.hex ? '' : '✕'}
-					</span>
-					<div class="leading-tight">
-						<div class="text-xs font-extrabold text-white">${m.name}</div>
-						<div class="text-[10px] text-slate-300">${m.group}</div>
-						<div class="text-[10px] ${active ? 'text-amber-300 font-bold' : (owned ? 'text-emerald-300' : 'text-amber-300')}">
-							${active ? '✓ Đang dùng' : (owned ? 'Bấm để thoa' : `Mua ${m.price} Nola`)}
-						</div>
-					</div>
-				</button>
-				`;
-				}).join('')}
-			</div>
-			`;
-			}
-			}
-
-			function selectOutfit(id) {
-			const item = OUTFITS.find(o => o.id === id);
-			if (!item) return;
-			if (!state.ownedOutfits.includes(id)) {
-			if (state.coins < item.price) {
-      showToast(`❌ Cần ${item.price} Nola để mua ${item.name}!`);
-      return;
-    }
-    state.coins -= item.price;
-    state.ownedOutfits.push(id);
-    audio.playSfx('coin');
-    showToast(`🛍️ Đã mua ${item.name}!`);
+      <div class="text-xs font-extrabold text-fuchsia-300 mb-2">Chọn trang phục cho Snoopy:</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        ${OUTFITS.map(o => {
+          const owned = state.ownedOutfits.includes(o.id);
+          const active = state.equippedOutfit === o.id;
+          return `
+            <button onclick="${owned ? `equipOutfit('${o.id}')` : `buyWardrobeItem('outfit', '${o.id}')`}"
+              class="p-2 rounded-xl border text-left transition flex flex-col justify-between ${active ? 'bg-fuchsia-600/35 border-fuchsia-300 ring-2 ring-fuchsia-400' : owned ? 'bg-slate-800 hover:bg-slate-700 border-slate-600' : 'bg-slate-900/70 border-amber-500/40'}">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xl">${o.icon}</span>
+                <span class="text-xs font-extrabold text-white leading-tight">${o.name}</span>
+              </div>
+              <div class="mt-1.5 text-[10px] font-bold ${active ? 'text-amber-300' : owned ? 'text-emerald-300' : 'text-amber-300'}">
+                ${active ? '✓ Đang mặc' : owned ? 'Mặc ngay' : `Mua ${o.price} Nola`}
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (currentWardrobeTab === 'accessories') {
+    area.innerHTML = `
+      <div class="text-xs font-extrabold text-amber-300 mb-2">Nón lá, nón Noel, nơ, cà vạt, trang sức & đồ chơi cầm tay:</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        ${ACCESSORIES.map(a => {
+          const owned = state.ownedAccessories.includes(a.id);
+          const active = state.equippedAccessory === a.id;
+          return `
+            <button onclick="${owned ? `equipAccessory('${a.id}')` : `buyWardrobeItem('accessory', '${a.id}')`}"
+              class="p-2 rounded-xl border text-left transition flex flex-col justify-between ${active ? 'bg-amber-500/30 border-amber-300 ring-2 ring-amber-400' : owned ? 'bg-slate-800 hover:bg-slate-700 border-slate-600' : 'bg-slate-900/70 border-amber-500/40'}">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xl">${a.icon}</span>
+                <span class="text-xs font-extrabold text-white leading-tight">${a.name}</span>
+              </div>
+              <div class="mt-1.5 text-[10px] font-bold ${active ? 'text-amber-300' : owned ? 'text-emerald-300' : 'text-amber-300'}">
+                ${active ? '✓ Đang đeo' : owned ? 'Đeo ngay' : `Mua ${a.price} Nola`}
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
   } else {
-    audio.playSfx('jump');
+    area.innerHTML = `
+      <div class="text-xs font-extrabold text-pink-300 mb-2">Bảng màu son & má hồng (Đỏ, Vàng, Xanh, Tím • Sáng / Vừa / Đậm / Ấm / Lạnh):</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${MAKEUP_COLORS.map(m => {
+          const owned = state.ownedMakeup.includes(m.id);
+          const active = state.equippedMakeup === m.id;
+          return `
+            <button onclick="${owned ? `equipMakeup('${m.id}')` : `buyWardrobeItem('makeup', '${m.id}')`}"
+              class="p-2 rounded-xl border text-left transition flex items-center justify-between gap-2 ${active ? 'bg-pink-600/35 border-pink-300 ring-2 ring-pink-400' : owned ? 'bg-slate-800 hover:bg-slate-700 border-slate-600' : 'bg-slate-900/70 border-amber-500/40'}">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full border border-white/50 shrink-0 flex items-center justify-center text-[10px] font-bold" style="background:${m.lip || m.hex || '#334155'}">
+                  ${m.hex ? '' : '✨'}
+                </span>
+                <div>
+                  <div class="text-xs font-extrabold text-white leading-tight">${m.name}</div>
+                  <div class="text-[10px] text-slate-300">${m.group}</div>
+                </div>
+              </div>
+              <div class="text-[10px] font-bold shrink-0 ${active ? 'text-amber-300' : owned ? 'text-emerald-300' : 'text-amber-300'}">
+                ${active ? '✓ Đang dùng' : owned ? 'Dùng' : `${m.price}N`}
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
+}
+
+function equipOutfit(id) {
   state.equippedOutfit = id;
-  state.happiness = Math.min(100, state.happiness + 4);
-  addExp(6);
-  updateHUD();
-  renderWardrobeTabContent();
+  audio.playSfx('jump');
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
-function selectAccessory(id) {
-  const item = ACCESSORIES.find(a => a.id === id);
-  if (!item) return;
-  if (!state.ownedAccessories.includes(id)) {
-    if (state.coins < item.price) {
-      showToast(`❌ Cần ${item.price} Nola để mua ${item.name}!`);
-      return;
-    }
-    state.coins -= item.price;
-    state.ownedAccessories.push(id);
-    audio.playSfx('coin');
-    showToast(`🛍️ Đã mua ${item.name}!`);
-  } else {
-    audio.playSfx('jump');
-  }
+function equipAccessory(id) {
   state.equippedAccessory = id;
-  state.happiness = Math.min(100, state.happiness + 4);
-  addExp(6);
-  updateHUD();
-  renderWardrobeTabContent();
+  audio.playSfx('jump');
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
-function selectMakeup(id) {
-  const item = MAKEUP_COLORS.find(m => m.id === id);
-  if (!item) return;
-  if (!state.ownedMakeup.includes(id)) {
-    if (state.coins < item.price) {
-      showToast(`❌ Cần ${item.price} Nola để mua màu ${item.name}!`);
-      return;
-    }
-    state.coins -= item.price;
-    state.ownedMakeup.push(id);
-    audio.playSfx('coin');
-    showToast(`💄 Đã mua màu trang điểm ${item.name}!`);
-  } else {
-    audio.playSfx('jump');
-  }
+function equipMakeup(id) {
   state.equippedMakeup = id;
-  addExp(5);
-  updateHUD();
-  renderWardrobeTabContent();
+  audio.playSfx('bell');
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
 function clearOutfit() {
   state.equippedOutfit = 'none';
   state.equippedAccessory = 'none';
-  renderWardrobeTabContent();
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
 function clearMakeup() {
   state.equippedMakeup = 'none';
-  renderWardrobeTabContent();
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
 function randomizeStyle() {
-  const ownedO = OUTFITS.filter(o => state.ownedOutfits.includes(o.id));
-  const ownedA = ACCESSORIES.filter(a => state.ownedAccessories.includes(a.id));
-  const ownedM = MAKEUP_COLORS.filter(m => state.ownedMakeup.includes(m.id));
-  if (ownedO.length) state.equippedOutfit = ownedO[Math.floor(Math.random() * ownedO.length)].id;
-  if (ownedA.length) state.equippedAccessory = ownedA[Math.floor(Math.random() * ownedA.length)].id;
-  if (ownedM.length) state.equippedMakeup = ownedM[Math.floor(Math.random() * ownedM.length)].id;
+  const randO = state.ownedOutfits[Math.floor(Math.random() * state.ownedOutfits.length)];
+  const randA = state.ownedAccessories[Math.floor(Math.random() * state.ownedAccessories.length)];
+  const randM = state.ownedMakeup[Math.floor(Math.random() * state.ownedMakeup.length)];
+  state.equippedOutfit = randO;
+  state.equippedAccessory = randA;
+  state.equippedMakeup = randM;
   audio.playSfx('win');
-  renderWardrobeTabContent();
+  renderWardrobeContent();
+  drawWardrobePreview();
 }
 
-function drawWardrobePreviewLoop() {
-  const modal = document.getElementById('wardrobeModal');
-  if (modal.classList.contains('hidden')) {
-    previewRafId = null;
+function buyWardrobeItem(type, id) {
+  let item = null;
+  if (type === 'outfit') item = OUTFITS.find(x => x.id === id);
+  else if (type === 'accessory') item = ACCESSORIES.find(x => x.id === id);
+  else if (type === 'makeup') item = MAKEUP_COLORS.find(x => x.id === id);
+  if (!item) return;
+
+  if (state.coins < item.price) {
+    showToast(`❌ Không đủ Nola! Cần ${item.price} Nola.`);
     return;
   }
+  state.coins -= item.price;
+  if (type === 'outfit') {
+    state.ownedOutfits.push(id);
+    state.equippedOutfit = id;
+  } else if (type === 'accessory') {
+    state.ownedAccessories.push(id);
+    state.equippedAccessory = id;
+  } else if (type === 'makeup') {
+    state.ownedMakeup.push(id);
+    state.equippedMakeup = id;
+  }
+  audio.playSfx('coin');
+  addExp(12);
+  showToast(`✨ Đã sở hữu & diện ngay "${item.name}"!`);
+  updateHUD();
+  renderWardrobeContent();
+  drawWardrobePreview();
+}
+
+function drawWardrobePreview() {
   const pCanvas = document.getElementById('wardrobePreviewCanvas');
+  if (!pCanvas) return;
   const pCtx = pCanvas.getContext('2d');
   pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
 
-  pCtx.fillStyle = '#312e81';
-  pCtx.fillRect(0, pCanvas.height - 32, pCanvas.width, 32);
+  pCtx.fillStyle = '#1e293b';
+  pCtx.fillRect(0, 195, pCanvas.width, 35);
 
   const mockSnoopy = {
-    x: pCanvas.width / 2,
-    y: 0,
-    dir: 1,
-    isMoving: false,
-    walkFrame: 0,
-    cookAnimTimer: 0,
-    farmAnimTimer: 0,
-    playAnimTimer: 20,
-    cryAnimTimer: 0,
-    bonkAnimTimer: 0
+    x: 0, y: 0, vy: 0, dir: -1, isMoving: false, walkFrame: 0,
+    cookAnimTimer: 0, farmAnimTimer: 0, playAnimTimer: 0, cryAnimTimer: 0, bonkAnimTimer: 0
   };
-  drawSnoopy(pCtx, pCanvas.width / 2, pCanvas.height - 32, mockSnoopy);
-  previewRafId = requestAnimationFrame(drawWardrobePreviewLoop);
+  pCtx.save();
+  pCtx.translate(130, 196);
+  pCtx.scale(1.15, 1.15);
+  drawSnoopy(pCtx, 0, 0, mockSnoopy);
+  pCtx.restore();
 }
 
 function openStyleShopModal() {
   document.getElementById('styleShopCoinText').textContent = state.coins;
   const body = document.getElementById('styleShopBody');
 
-  const toyItems = ACCESSORIES.filter(a => a.cat === 'toy' || a.cat === 'jewelry' || a.cat === 'hat');
-  const outfitItems = OUTFITS.filter(o => o.price > 0);
+  const toysAndJewelry = ACCESSORIES.filter(a => a.id !== 'none');
+  const outfitsList = OUTFITS.filter(o => o.id !== 'none');
 
   body.innerHTML = `
+    <div class="bg-amber-950/50 border border-amber-400/40 rounded-2xl p-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-sm font-extrabold text-amber-300">🚀 Tầng Đẩy Booster (Bay về Trái Đất từ Mặt Trăng)</div>
+        <div class="text-xs text-slate-300">Đang có: <b class="text-emerald-300">${state.boosterParts}</b> tầng đẩy Booster</div>
+      </div>
+      <button onclick="buyBoosterPart()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">
+        Mua Booster (10 Nola)
+      </button>
+    </div>
+
     <div>
-				<h3 class="text-sm font-extrabold text-amber-300 mb-2">🎅 Ông Già Noel — Linh Kiện Tên Lửa Về Trái Đất</h3>
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-					<div class="bg-slate-800/90 border border-amber-400/50 rounded-2xl p-3 flex items-center justify-between">
-						<div class="flex items-center gap-2.5">
-							<span class="text-3xl">🚀</span>
-							<div>
-								<div class="text-xs font-extrabold text-white">Tầng Đẩy Booster Artemis</div>
-								<div class="text-[11px] text-slate-300">
-									Đang có: <b class="text-emerald-300">${state.boosterParts}</b> tầng đẩy
-								</div>
-							</div>
-						</div>
-						<button onclick="buyMoonBooster(); openStyleShopModal();" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-extrabold">Mua 10N</button>
-					</div>
-				</div>
-			</div>
+      <h3 class="text-sm font-extrabold text-amber-300 mb-2">💎 Trang Sức, Nón Lá & Đồ Chơi</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+        ${toysAndJewelry.map(a => {
+          const owned = state.ownedAccessories.includes(a.id);
+          return `
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
+              <div>
+                <div class="text-2xl">${a.icon}</div>
+                <div class="text-xs font-extrabold text-white mt-1">${a.name}</div>
+              </div>
+              <button onclick="${owned ? `equipAccessory('${a.id}'); openWardrobeModal();` : `buyWardrobeItem('accessory', '${a.id}'); openStyleShopModal();`}"
+                class="mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold ${owned ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-300 text-slate-950'}">
+                ${owned ? 'Đã có • Đeo' : `Mua ${a.price} Nola`}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
 
-			<div>
-				<h3 class="text-sm font-extrabold text-sky-300 mb-2">🧸 Đồ Chơi, Trang Sức & Nón (Rubik, Máy ảnh, Tên lửa đồ chơi, Nón lá)</h3>
-				<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-					${toyItems.map(t => {
-					const owned = state.ownedAccessories.includes(t.id);
-					return `
-					<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
-						<div class="flex items-center gap-2">
-							<span class="text-2xl">${t.icon}</span>
-							<div class="text-xs font-extrabold text-white leading-tight">${t.name}</div>
-						</div>
-						<button onclick="selectAccessory('${t.id}'); openStyleShopModal();" class="mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold ${owned ? 'bg-emerald-700 text-emerald-100' : 'bg-amber-400 hover:bg-amber-300 text-slate-950'}">
-							${owned ? '✓ Đã sở hữu' : `Mua ${t.price} Nola`}
-						</button>
-					</div>
-					`;
-					}).join('')}
-				</div>
-			</div>
+    <div>
+      <h3 class="text-sm font-extrabold text-fuchsia-300 mb-2">👔 Trang Phục & Phi Hành Gia NASA</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+        ${outfitsList.map(o => {
+          const owned = state.ownedOutfits.includes(o.id);
+          return `
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
+              <div>
+                <div class="text-2xl">${o.icon}</div>
+                <div class="text-xs font-extrabold text-white mt-1">${o.name}</div>
+              </div>
+              <button onclick="${owned ? `equipOutfit('${o.id}'); openWardrobeModal();` : `buyWardrobeItem('outfit', '${o.id}'); openStyleShopModal();`}"
+                class="mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold ${owned ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-300 text-slate-950'}">
+                ${owned ? 'Đã có • Mặc' : `Mua ${o.price} Nola`}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
 
-			<div>
-				<h3 class="text-sm font-extrabold text-fuchsia-300 mb-2">👔 Bộ Sưu Tập Trang Phục (Vest, Đầm, Áo Dài, Quần & NASA)</h3>
-				<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-					${outfitItems.map(o => {
-					const owned = state.ownedOutfits.includes(o.id);
-					return `
-					<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
-						<div class="flex items-center gap-2">
-							<span class="text-2xl">${o.icon}</span>
-							<div class="text-xs font-extrabold text-white leading-tight">${o.name}</div>
-						</div>
-						<button onclick="selectOutfit('${o.id}'); openStyleShopModal();" class="mt-2 w-full py-1.5 rounded-xl text-xs font-extrabold ${owned ? 'bg-emerald-700 text-emerald-100' : 'bg-fuchsia-500 hover:bg-fuchsia-400 text-white'}">
-							${owned ? '✓ Đã sở hữu' : `Mua ${o.price} Nola`}
-						</button>
-					</div>
-					`;
-					}).join('')}
-				</div>
-			</div>
-			`;
-			openModal('styleShopModal');
-			}
+  openModal('styleShopModal');
+}
 
-			/**
-			* ============================================================================
-			* 10. ĐIỀU KHIỂN DI CHUYỂN (A, S, D/B), NHẢY & CHẠM VÀO SNOOPY
-			* ============================================================================
-			*/
-			const keys = {};
-			window.addEventListener('keydown', (e) => {
-			const k = e.key.toLowerCase();
-			keys[k] = true;
-			if (k === 's' || k === ' ') {
-			if (document.querySelectorAll('.fixed:not(.hidden) #kitchenModal, .fixed:not(.hidden) #shopModal, .fixed:not(.hidden) #gardenModal, .fixed:not(.hidden) #questModal, .fixed:not(.hidden) #minigameModal, .fixed:not(.hidden) #diningModal, .fixed:not(.hidden) #wardrobeModal, .fixed:not(.hidden) #styleShopModal, .fixed:not(.hidden) #accountModal').length === 0) {
-			e.preventDefault();
-			triggerJump();
-			}
-			}
-			});
-			window.addEventListener('keyup', (e) => {
-			keys[e.key.toLowerCase()] = false;
-			});
-
-			function bindHoldButton(id, keyName) {
-			const btn = document.getElementById(id);
-			btn.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[keyName] = true; });
-			btn.addEventListener('pointerup', () => { keys[keyName] = false; });
-			btn.addEventListener('pointerleave', () => { keys[keyName] = false; });
-			btn.addEventListener('pointercancel', () => { keys[keyName] = false; });
-			}
-			bindHoldButton('btnTouchLeft', 'a');
-			bindHoldButton('btnTouchRight', 'd');
-			document.getElementById('btnTouchJump').addEventListener('pointerdown', (e) => {
-			e.preventDefault();
-			triggerJump();
-			});
-
-			function triggerJump() {
-			if (state.isSleeping || state.rocketLaunching) return;
-			if (state.snoopy.y <= 0.5) {
-			state.snoopy.vy = 11.5;
-			audio.playSfx('jump');
-			}
-			}
-
-			// Tapping Snoopy's head/body triggers a cute bonk/reaction + hearts!
-			canvas.addEventListener('pointerdown', (e) => {
-			if (state.isSleeping || state.rocketLaunching) return;
-			const rect = canvas.getBoundingClientRect();
-			const cx = e.clientX - rect.left;
-			const cy = e.clientY - rect.top;
-			const groundY = getGroundY();
-
-			const sx = state.snoopy.x;
-			const sy = groundY - state.snoopy.y;
-			if (Math.abs(cx - sx) < 42 && cy < groundY + 10 && cy > sy - 135) {
-			state.snoopy.bonkAnimTimer = 28;
-			state.snoopy.vy = 7.5;
-			state.happiness = Math.min(100, state.happiness + 3);
-			audio.playSfx('bonk');
-			spawnHearts(sx, sy - 95, '💫');
-			updateHUD();
-			return;
-			}
-
-			if (state.scene === 0 && fallenStar && fallenStar.state === 'landed') {
-			const starY = fallenStar.y + Math.sin(fallenStar.bobPhase) * 4;
-			if (Math.hypot(cx - fallenStar.x, cy - starY) < 42) {
-      triggerFallenStarLaunch();
-      return;
-    }
-  }
-
-  state.snoopy.targetX = Math.max(48, Math.min(W - 48, cx));
-});
-
-function updateSnoopyPhysics() {
-  const s = state.snoopy;
-  const groundY = getGroundY();
-
-  if (state.sledRideTimer > 0) {
-    state.sledRideTimer--;
-    s.isMoving = true;
-    s.dir = 1;
-    s.x += 6.2;
-    s.walkFrame += 0.25;
-    if (s.x > W + 40) {
-      s.x = -40;
-      switchScene((state.scene + 1) % TOTAL_SCENES);
-    }
+function buyBoosterPart() {
+  if (state.coins < 10) {
+    showToast('❌ Cần 10 Nola để mua Tầng đẩy Booster!');
     return;
   }
+  state.coins -= 10;
+  state.boosterParts += 1;
+  audio.playSfx('coin');
+  showToast('🚀 Đã mua thêm 1 Tầng đẩy Booster!');
+  updateHUD();
+  openStyleShopModal();
+}
 
-  if (state.isSleeping || state.rocketLaunching) {
-    s.isMoving = false;
-    return;
+/**
+ * ============================================================================
+ * 10. ĐIỀU KHIỂN CHUYỂN CẢNH, BẤM VÀO MẶT SNOOPY ĐỂ KÊU DỄ THƯƠNG & CHĂM SÓC
+ * ============================================================================
+ */
+function switchScene(idx) {
+  if (idx < 0 || idx >= TOTAL_SCENES) return;
+  if (state.isSleeping && idx !== 1) {
+    wakeUpSnoopy();
   }
+  state.scene = idx;
+  state.snoopy.targetX = null;
+  state.snoopy.x = Math.max(80, Math.min(W - 80, W * 0.42));
+  state.snoopy.y = 0;
+  state.snoopy.vy = 0;
 
-  let moveDir = 0;
-  if (keys['a'] || keys['arrowleft']) moveDir -= 1;
-  if (keys['d'] || keys['b'] || keys['arrowright']) moveDir += 1;
-
-  const speed = (state.scene === 7) ? 3.4 : 4.6;
-
-  if (moveDir !== 0) {
-    s.targetX = null;
-    s.dir = moveDir;
-    s.x += moveDir * speed;
-    s.isMoving = true;
-    s.walkFrame += 0.18;
-  } else if (s.targetX !== null) {
-    const diff = s.targetX - s.x;
-    if (Math.abs(diff) > 4) {
-      s.dir = diff > 0 ? 1 : -1;
-      s.x += s.dir * Math.min(speed, Math.abs(diff));
-      s.isMoving = true;
-      s.walkFrame += 0.18;
-    } else {
-      s.targetX = null;
-      s.isMoving = false;
-    }
-  } else {
-    s.isMoving = false;
-  }
-
-  // Stepping in garden mud puddles can smudge Snoopy!
-  if (state.scene === 3 && s.isMoving) {
-			const onPuddle = Math.abs(s.x - W * 0.34) < 34 || Math.abs(s.x - W * 0.62) < 38;
-    if (onPuddle && Math.random() < 0.03 && !state.muddy) {
-			state.muddy = true;
-			state.cleanliness = Math.max(25, state.cleanliness - 22);
-			showToast('🟤 Úi! Snoopy bước trúng vũng bùn trong vườn rồi! Hãy tắm bọt nhé!');
-			updateHUD();
-			}
-			}
-
-			if (s.x < 22) {
-    const prevScene = (state.scene - 1 + TOTAL_SCENES) % TOTAL_SCENES;
-    switchScene(prevScene);
-    s.x = W - 42;
-  } else if (s.x > W - 22) {
-    const nextScene = (state.scene + 1) % TOTAL_SCENES;
-    switchScene(nextScene);
-    s.x = 42;
-  }
-
-  const gravity = (state.scene === 7) ? 0.32 : 0.56;
-  if (s.y > 0 || s.vy > 0) {
-    s.y += s.vy;
-    s.vy -= gravity;
-    if (s.y <= 0) {
-			s.y = 0;
-			s.vy = 0;
-			}
-			}
-
-			if (s.cookAnimTimer > 0) s.cookAnimTimer--;
-			if (s.farmAnimTimer > 0) s.farmAnimTimer--;
-			if (s.playAnimTimer > 0) s.playAnimTimer--;
-			if (s.cryAnimTimer > 0) s.cryAnimTimer--;
-			if (s.bonkAnimTimer > 0) s.bonkAnimTimer--;
-			if (state.bathAnimTimer > 0) state.bathAnimTimer--;
-
-			for (let i = s.heartParticles.length - 1; i >= 0; i--) {
-			const p = s.heartParticles[i];
-			p.y -= 1.1;
-			p.alpha -= 0.02;
-			if (p.alpha <= 0) s.heartParticles.splice(i, 1);
-			}
-			}
-
-			function switchScene(idx) {
-			state.scene = idx;
-			state.snoopy.targetX = null;
-			if (idx === 1 && state.toyBoxFull) {
-			// Occasional toy drops out when entering bedroom
-			if (Math.random() < 0.35) {
-      state.messyToys.push({ icon: '🧊', xRatio: 0.58, yOff: -8 });
-      state.toyBoxFull = false;
-    }
-  }
-  if (idx === 0 && !fallenStar) {
-			fallenStarSpawnTimer = Math.min(fallenStarSpawnTimer, 4);
-			}
-			for (let i = 0; i < TOTAL_SCENES; i++) {
-    const btn = document.getElementById('navScene' + i);
-    if (!btn) continue;
+  document.querySelectorAll('.scene-btn').forEach((btn, i) => {
     if (i === idx) {
       btn.className = 'scene-btn btn-festive w-full px-2 py-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 border border-emerald-400 bg-emerald-600/85 text-white shadow cursor-pointer';
     } else {
       btn.className = 'scene-btn btn-festive w-full px-2 py-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 border border-transparent text-slate-300 hover:bg-slate-800 cursor-pointer';
     }
-  }
+  });
+
   updateContextAreaButton();
+  saveAccountProgress(false);
 }
 
-/**
- * ============================================================================
- * 11. NGỦ, THỜI GIAN, TIẾNG SNOOPY KÊU ĐÓI, TUỔI (1 -> 101) & NHIỆM VỤ
- * ============================================================================
- */
+const keys = { left: false, right: false };
+
+window.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowleft' || k === 'a') {
+    keys.left = true;
+    state.snoopy.targetX = null;
+  } else if (k === 'arrowright' || k === 'd' || k === 'b') {
+    keys.right = true;
+    state.snoopy.targetX = null;
+  } else if (k === 'arrowup' || k === 'w' || k === 's' || e.code === 'Space') {
+    e.preventDefault();
+    triggerSnoopyJump();
+  }
+});
+
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'arrowleft' || k === 'a') keys.left = false;
+  if (k === 'arrowright' || k === 'd' || k === 'b') keys.right = false;
+});
+
+function bindHoldButton(id, dirKey) {
+  const el = document.getElementById(id);
+  const start = (e) => {
+    e.preventDefault();
+    keys[dirKey] = true;
+    state.snoopy.targetX = null;
+  };
+  const stop = (e) => {
+    e.preventDefault();
+    keys[dirKey] = false;
+  };
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointerleave', stop);
+  el.addEventListener('pointercancel', stop);
+}
+bindHoldButton('btnTouchLeft', 'left');
+bindHoldButton('btnTouchRight', 'right');
+document.getElementById('btnTouchJump').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  triggerSnoopyJump();
+});
+
+function triggerSnoopyJump() {
+  if (state.isSleeping) {
+    wakeUpSnoopy();
+    return;
+  }
+  if (state.snoopy.y <= 0.5) {
+    state.snoopy.vy = 11.5;
+    audio.playSfx('jump');
+  }
+}
+
+function isPointOnSnoopyFace(px, py) {
+  const groundY = getGroundY();
+  const sx = state.snoopy.x;
+  const sy = groundY - state.snoopy.y;
+  const headCenterX = sx - state.snoopy.dir * 8;
+  const headCenterY = sy - 86;
+  return Math.hypot(px - headCenterX, py - headCenterY) < 42;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const px = e.clientX - rect.left;
+  const py = e.clientY - rect.top;
+
+  if (state.isSleeping) {
+    wakeUpSnoopy();
+    return;
+  }
+
+  if (state.scene === 0 && fallenStar && fallenStar.state === 'landed') {
+    if (Math.hypot(px - fallenStar.x, py - fallenStar.y) < 42) {
+      triggerFallenStarLaunch();
+      return;
+    }
+  }
+
+  if (isPointOnSnoopyFace(px, py)) {
+    state.snoopy.bonkAnimTimer = 28;
+    state.happiness = Math.min(100, state.happiness + 4);
+    audio.playSfx('bonk');
+    spawnHearts(px, py - 18, '💫');
+    showToast('🐶 *Bụp!* Snoopy nhắm tịt mắt cười dễ thương kìa!');
+    updateHUD();
+    return;
+  }
+
+  state.snoopy.targetX = Math.max(48, Math.min(W - 48, px));
+  if (py < getGroundY() - 95 && state.snoopy.y <= 0.5) {
+    state.snoopy.vy = 11.2;
+    audio.playSfx('jump');
+  }
+});
+
+function spawnHearts(x, y, icon = '❤️') {
+  for (let i = 0; i < 5; i++) {
+    state.snoopy.heartParticles.push({
+      x: x + (Math.random() - 0.5) * 28,
+      y: y - Math.random() * 14,
+      vy: 1.1 + Math.random() * 1.1,
+      alpha: 1,
+      icon
+    });
+  }
+}
+
+// Bath & groom in Bedroom bathtub + cleans mud!
+function groomSnoopy() {
+  if (state.isSleeping) {
+    showToast('💤 Snoopy đang ngủ ngon!');
+    return;
+  }
+  if (state.scene !== 1) switchScene(1);
+  state.snoopy.x = W * 0.22;
+  state.snoopy.targetX = null;
+  state.bathAnimTimer = 95;
+  state.cleanliness = 100;
+  state.muddy = false;
+  state.happiness = Math.min(100, state.happiness + 12);
+  state.snoopy.playAnimTimer = 50;
+  audio.playSfx('bell');
+  spawnHearts(state.snoopy.x, getGroundY() - 75, '🫧');
+  addExp(15);
+  showToast('🛁 Snoopy tắm bọt xà phòng & chải lông sạch bong thơm tho! (+100% Sạch sẽ)');
+  updateHUD();
+}
+
 function toggleSleepState() {
   if (state.isSleeping) wakeUpSnoopy();
   else startSleeping();
@@ -4864,947 +4822,842 @@ function toggleSleepState() {
 
 function startSleeping() {
   if (state.scene !== 1) switchScene(1);
-  state.isSleeping = true;
   state.snoopy.x = W * 0.72;
   state.snoopy.targetX = null;
+  state.isSleeping = true;
   document.getElementById('btnSleepToggle').innerHTML = '<span>☀️</span><span>Thức dậy</span>';
-			updateContextAreaButton();
-			showToast('💤 Snoopy đang ngủ ngon lành... Năng lượng hồi phục nhanh!');
-			}
-
-			function wakeUpSnoopy() {
-			state.isSleeping = false;
-			document.getElementById('btnSleepToggle').innerHTML = '<span>💤</span><span>Đi ngủ</span>';
-			updateContextAreaButton();
-			showToast('☀️ Chào buổi sáng! Snoopy đã thức dậy tràn đầy năng lượng!');
-			updateHUD();
-			}
-
-			function addExp(amount) {
-			state.exp += amount;
-			while (state.exp >= state.expToNext && state.age < state.maxAge) {
-    state.exp -= state.expToNext;
-    state.age += 1;
-    state.expToNext = Math.round(state.expToNext * 1.06);
-    state.coins += 5;
-    audio.playSfx('win');
-    spawnHearts(state.snoopy.x, getGroundY() - 90, '🎉');
-    showToast(`🎂 Chúc mừng! Snoopy lên ${state.age} Tuổi! +5 Nola!`);
-  }
-  if (state.age >= state.maxAge) {
-    state.age = state.maxAge;
-    state.exp = Math.min(state.exp, state.expToNext);
-  }
+  updateContextAreaButton();
+  showToast('💤 Chúc Snoopy ngủ ngon trên chiếc giường ấm áp...');
   updateHUD();
 }
 
-function spawnHearts(x, y, icon = '❤️') {
-  for (let i = 0; i < 6; i++) {
-    state.snoopy.heartParticles.push({
-      x: x + (Math.random() - 0.5) * 40,
-      y: y + (Math.random() - 0.5) * 20,
-      alpha: 1,
-      icon
-    });
-  }
+function wakeUpSnoopy() {
+  if (!state.isSleeping) return;
+  state.isSleeping = false;
+  state.energy = Math.min(100, state.energy + 25);
+  document.getElementById('btnSleepToggle').innerHTML = '<span>💤</span><span>Đi ngủ</span>';
+  updateContextAreaButton();
+  audio.playSfx('jump');
+  showToast('☀️ Chào buổi sáng! Snoopy đã tỉnh giấc đầy năng lượng!');
+  updateHUD();
 }
 
-setInterval(() => {
-  const timeStep = state.fastTime ? 15 : 2;
-  state.gameMinutes += timeStep;
-  if (state.gameMinutes >= 24 * 60) {
-    state.gameMinutes -= 24 * 60;
-    state.day += 1;
-    saveAccountProgress(false);
-  }
-
+/**
+ * ============================================================================
+ * 11. NHÀ BẾP, SIÊU THỊ, KHU VƯỜN (DÍNH BÙN), NHIỆM VỤ & 6 TRÒ CHƠI
+ * ============================================================================
+ */
+function openKitchenModal() {
   if (state.isSleeping) {
-    state.energy = Math.min(100, state.energy + (state.fastTime ? 8 : 3));
-    state.hunger = Math.max(0, state.hunger - 0.4);
-    if (state.energy >= 100) wakeUpSnoopy();
-  } else {
-    state.hunger = Math.max(0, state.hunger - 0.55);
-    state.energy = Math.max(0, state.energy - 0.35);
-    if (state.hunger < 25 || state.energy < 20) {
-      state.happiness = Math.max(0, state.happiness - 0.5);
-    }
-    if (state.hunger <= 30 && state.hungryCryCooldown <= 0) {
-			state.hungryCryCooldown = 14;
-			state.snoopy.cryAnimTimer = 45;
-			audio.playHungryCry();
-			spawnHearts(state.snoopy.x, getGroundY() - 95, '🍗');
-			}
-			}
+    showToast('💤 Snoopy đang ngủ!');
+    return;
+  }
+  if (state.scene !== 2) switchScene(2);
+  renderKitchenModal();
+  openModal('kitchenModal');
+}
 
-			if (state.bellCooldown > 0) state.bellCooldown = Math.max(0, state.bellCooldown - 1);
-			if (state.hungryCryCooldown > 0) state.hungryCryCooldown = Math.max(0, state.hungryCryCooldown - 1);
-			if (state.giftCooldown > 0) {
-			state.giftCooldown = Math.max(0, state.giftCooldown - 1);
-			if (state.giftCooldown === 0) {
-			document.getElementById('giftReadyDot').classList.remove('hidden');
-			}
-			}
+function renderKitchenModal() {
+  const fridgeGrid = document.getElementById('fridgeGrid');
+  fridgeGrid.innerHTML = Object.values(INGREDIENTS).map(ing => {
+    const cnt = state.fridge[ing.id] || 0;
+    return `
+      <div class="bg-slate-900/90 border ${cnt > 0 ? 'border-sky-500/40' : 'border-slate-700 opacity-55'} rounded-xl p-2 flex flex-col items-center text-center">
+        <span class="text-2xl">${ing.icon}</span>
+        <span class="text-[11px] font-bold text-slate-200 mt-0.5">${ing.name}</span>
+        <span class="text-xs font-extrabold ${cnt > 0 ? 'text-sky-300' : 'text-rose-400'}">x${cnt}</span>
+      </div>
+    `;
+  }).join('');
 
-			if (!fallenStar) {
-			fallenStarSpawnTimer -= 1;
-			if (fallenStarSpawnTimer <= 0) {
-			fallenStarSpawnTimer = 22 + Math.floor(Math.random() * 14);
-			spawnFallenStarOutdoors();
-			}
-			}
+  const recipeList = document.getElementById('recipeList');
+  recipeList.innerHTML = RECIPES.map(rec => {
+    const reqEntries = Object.entries(rec.req);
+    const canCook = reqEntries.every(([k, v]) => (state.fridge[k] || 0) >= v);
+    return `
+      <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between gap-2">
+        <div class="flex items-start gap-2">
+          <span class="text-2xl">${rec.icon}</span>
+          <div>
+            <div class="text-xs font-extrabold text-amber-200">${rec.name}</div>
+            <div class="text-[10px] text-emerald-300">+${rec.hunger} No • +${rec.exp} EXP</div>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${reqEntries.map(([k, v]) => {
+                const ing = INGREDIENTS[k];
+                const have = state.fridge[k] || 0;
+                return `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 ${have >= v ? 'text-sky-300' : 'text-rose-400'}">${ing.icon}${have}/${v}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+        <button onclick="cookRecipe('${rec.id}')" ${canCook ? '' : 'disabled'}
+          class="w-full py-1.5 rounded-xl text-xs font-extrabold ${canCook ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 hover:brightness-110 cursor-pointer' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+          ${canCook ? '🍳 Nấu & Bày Khay' : 'Thiếu nguyên liệu'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
 
-			let grewAny = false;
-			state.plots.forEach((p) => {
-			if (p.crop && p.progress < 100) {
-      const rate = p.watered ? 12 : 5;
-      p.progress = Math.min(100, p.progress + rate);
-      grewAny = true;
-    }
-  });
-  if (grewAny && !document.getElementById('gardenModal').classList.contains('hidden')) {
-			renderGardenModal();
-			}
+function cookRecipe(recipeId) {
+  const rec = RECIPES.find(r => r.id === recipeId);
+  if (!rec) return;
+  for (const [k, v] of Object.entries(rec.req)) {
+    if ((state.fridge[k] || 0) < v) return;
+  }
+  for (const [k, v] of Object.entries(rec.req)) {
+    state.fridge[k] -= v;
+  }
+  state.cookedTray.push({ uid: Date.now() + Math.random(), recipeId: rec.id });
+  state.snoopy.cookAnimTimer = 55;
+  audio.playSfx('cook');
+  addExp(15);
+  progressQuest('q_cook', 1);
+  showToast(`👨‍🍳 Nấu xong ${rec.name}! Đã đưa lên khay Bàn ăn!`);
+  updateHUD();
+  renderKitchenModal();
+}
 
-			updateHUD();
-			}, 1000);
+function openShopModal() {
+  if (state.isSleeping) {
+    showToast('💤 Snoopy đang ngủ!');
+    return;
+  }
+  if (state.scene !== 4) switchScene(4);
+  renderShopModal();
+  openModal('shopModal');
+}
 
-			document.getElementById('btnFastTime').addEventListener('click', () => {
-			state.fastTime = !state.fastTime;
-			showToast(state.fastTime ? '⏩ Đang tua nhanh thời gian!' : '⏱️ Thời gian trở lại bình thường.');
-			});
+function renderShopModal() {
+  document.getElementById('shopCoinText').textContent = state.coins;
 
-			function updateHUD() {
-			document.getElementById('ageDisplay').textContent = `${state.age} Tuổi`;
-			const expPct = Math.min(100, Math.round((state.exp / state.expToNext) * 100));
-			document.getElementById('expBar').style.width = expPct + '%';
-			document.getElementById('expText').textContent = `${state.exp}/${state.expToNext}`;
+  const readyGrid = document.getElementById('shopReadyFoodGrid');
+  readyGrid.innerHTML = RECIPES.slice(0, 8).map(rec => `
+    <div class="bg-slate-800/85 border border-rose-500/30 rounded-2xl p-2.5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="text-2xl">${rec.icon}</span>
+          <span class="text-xs font-extrabold text-amber-300">${rec.shopPrice} N</span>
+        </div>
+        <div class="text-xs font-extrabold text-white mt-1">${rec.name}</div>
+        <div class="text-[10px] text-emerald-300">+${rec.hunger} No</div>
+      </div>
+      <button onclick="buyReadyFood('${rec.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold cursor-pointer">
+        Mua ngay
+      </button>
+    </div>
+  `).join('');
 
-			const h = Math.round(state.hunger);
-			const e = Math.round(state.energy);
-			const hp = Math.round(state.happiness);
-			const cl = Math.round(state.cleanliness);
+  const ingGrid = document.getElementById('shopIngredientsGrid');
+  ingGrid.innerHTML = Object.values(INGREDIENTS).filter(i => i.source === 'shop').map(ing => `
+    <div class="bg-slate-800/85 border border-amber-500/30 rounded-2xl p-2.5 flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <span class="text-xl">${ing.icon}</span>
+        <span class="text-xs font-extrabold text-amber-300">${ing.price} N</span>
+      </div>
+      <div class="text-xs font-bold text-slate-200 mt-1">${ing.name}</div>
+      <button onclick="buyIngredient('${ing.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+        +1 Vào tủ lạnh
+      </button>
+    </div>
+  `).join('');
 
-			document.getElementById('hungerVal').textContent = h + '%';
-			document.getElementById('hungerBar').style.width = h + '%';
-			document.getElementById('energyVal').textContent = e + '%';
-			document.getElementById('energyBar').style.width = e + '%';
-			document.getElementById('happyVal').textContent = hp + '%';
-			document.getElementById('happyBar').style.width = hp + '%';
-			document.getElementById('cleanVal').textContent = cl + '%';
-			document.getElementById('cleanBar').style.width = cl + '%';
+  const seedsGrid = document.getElementById('shopSeedsGrid');
+  seedsGrid.innerHTML = SEEDS.map(sd => `
+    <div class="bg-slate-800/85 border border-lime-500/30 rounded-2xl p-2.5 flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <span class="text-xl">${sd.icon}</span>
+        <span class="text-xs font-extrabold text-amber-300">${sd.price} N</span>
+      </div>
+      <div class="text-xs font-bold text-slate-200 mt-1">${sd.name}</div>
+      <button onclick="buySeed('${sd.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-lime-600 hover:bg-lime-500 text-white text-xs font-extrabold cursor-pointer">
+        Mua hạt giống
+      </button>
+    </div>
+  `).join('');
+}
 
-			document.getElementById('coinDisplay').textContent = state.coins;
-			document.getElementById('foodCountBadge').textContent = state.cookedTray.length;
-
-			const hrs = Math.floor(state.gameMinutes / 60) % 24;
-			const mins = state.gameMinutes % 60;
-			document.getElementById('clockTime').textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
-			document.getElementById('dayDisplay').textContent = `Ngày ${state.day}`;
-			document.getElementById('clockIcon').textContent = (hrs >= 6 && hrs < 18) ? '☀️' : '🌙';
-
-  document.getElementById('hungerAlertBanner').classList.toggle('hidden', !(h <= 30 && !state.isSleeping));
-			const isNightTime = (hrs >= 21 || hrs < 6);
-  document.getElementById('sleepAlertBanner').classList.toggle('hidden', !((isNightTime || e <= 25) && !state.isSleeping));
-			}
-
-			/**
-			* ============================================================================
-			* 12. NHÀ BẾP, SIÊU THỊ, KHU VƯỜN & NHIỆM VỤ
-			* ============================================================================
-			*/
-			function openKitchenModal() {
-			if (state.isSleeping) {
-			showToast('💤 Snoopy đang ngủ! Hãy đánh thức Snoopy trước nhé.');
-			return;
-			}
-			renderKitchenModal();
-			openModal('kitchenModal');
-			}
-
-			function renderKitchenModal() {
-			const fridgeGrid = document.getElementById('fridgeGrid');
-			fridgeGrid.innerHTML = Object.keys(INGREDIENTS).map(key => {
-			const ing = INGREDIENTS[key];
-			const cnt = state.fridge[key] || 0;
-			return `
-			<div class="bg-slate-900/90 border ${cnt > 0 ? 'border-sky-500/40' : 'border-slate-700 opacity-60'} rounded-xl p-2 flex flex-col items-center text-center">
-				<span class="text-2xl">${ing.icon}</span>
-				<span class="text-[11px] font-bold text-slate-200 mt-0.5">${ing.name}</span>
-				<span class="text-xs font-extrabold ${cnt > 0 ? 'text-sky-300' : 'text-rose-400'}">x${cnt}</span>
-			</div>
-			`;
-			}).join('');
-
-			const recipeList = document.getElementById('recipeList');
-			recipeList.innerHTML = RECIPES.map(rec => {
-			const canCook = Object.entries(rec.req).every(([ingKey, need]) => (state.fridge[ingKey] || 0) >= need);
-			const reqBadges = Object.entries(rec.req).map(([ingKey, need]) => {
-			const ing = INGREDIENTS[ingKey];
-			const have = state.fridge[ingKey] || 0;
-			return `<span class="text-[10px] px-1.5 py-0.5 rounded ${have >= need ? 'bg-emerald-900/80 text-emerald-200' : 'bg-rose-950/90 text-rose-300'}">${ing.icon}${have}/${need}</span>`;
-			}).join(' ');
-
-			return `
-			<div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between gap-2">
-				<div class="flex items-start gap-2">
-					<span class="text-2xl">${rec.icon}</span>
-					<div class="flex-1 min-w-0">
-						<div class="text-xs font-extrabold text-amber-200 truncate">${rec.name}</div>
-						<div class="text-[10px] text-slate-400">+${rec.hunger} No • +${rec.happy} Vui • +${rec.exp} EXP</div>
-						<div class="flex flex-wrap gap-1 mt-1">${reqBadges}</div>
-					</div>
-				</div>
-				<button
-				  onclick="cookRecipe('${rec.id}')"
-					canCook="" ? '' :=''
-				  class="w-full py-1.5 rounded-xl text-xs font-extrabold ${canCook ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 hover:brightness-110 cursor-pointer' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}"
-        >
-					${canCook ? '🔥 Nấu & Dọn Ra Khay' : 'Thiếu nguyên liệu'}
-				</button>
-			</div>
-			`;
-			}).join('');
-			}
-
-			function cookRecipe(recipeId) {
-			const rec = RECIPES.find(r => r.id === recipeId);
-			if (!rec) return;
-			const canCook = Object.entries(rec.req).every(([ingKey, need]) => (state.fridge[ingKey] || 0) >= need);
-			if (!canCook) return;
-
-			Object.entries(rec.req).forEach(([ingKey, need]) => {
-			state.fridge[ingKey] -= need;
-			});
-
-			state.cookedTray.push({ uid: Date.now() + Math.random(), recipeId: rec.id });
-			state.snoopy.cookAnimTimer = 65;
-			audio.playSfx('cook');
-			addExp(15);
-			progressQuest('q_cook', 1);
-			showToast(`👨‍🍳 Đã nấu xong ${rec.name}! Bấm "Bàn ăn" để đút cho Snoopy!`);
-			updateHUD();
-			renderKitchenModal();
-			}
-
-			function openShopModal() {
-			renderShopModal();
-			openModal('shopModal');
-			}
-
-			function renderShopModal() {
-			document.getElementById('shopCoinText').textContent = state.coins;
-
-			const readyGrid = document.getElementById('shopReadyFoodGrid');
-			readyGrid.innerHTML = RECIPES.slice(0, 8).map(rec => `
-			<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
-				<div class="flex items-center gap-2">
-					<span class="text-2xl">${rec.icon}</span>
-					<div class="leading-tight">
-						<div class="text-xs font-extrabold text-white">${rec.name}</div>
-						<div class="text-[10px] text-emerald-300">+${rec.hunger} No</div>
-					</div>
-				</div>
-				<button onclick="buyReadyFood('${rec.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center gap-1 cursor-pointer">
-					<span>Mua</span>
-					<b class="text-amber-200">${rec.shopPrice}N</b>
-				</button>
-			</div>
-			`).join('');
-
-			const ingGrid = document.getElementById('shopIngredientsGrid');
-			ingGrid.innerHTML = Object.values(INGREDIENTS).filter(i => i.source === 'shop').map(ing => `
-			<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
-				<div class="flex items-center gap-2">
-					<span class="text-2xl">${ing.icon}</span>
-					<div>
-						<div class="text-xs font-extrabold text-white">${ing.name}</div>
-						<div class="text-[10px] text-slate-400">Trong tủ: ${state.fridge[ing.id] || 0}</div>
-					</div>
-				</div>
-				<button onclick="buyIngredient('${ing.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">
-					Mua ${ing.price} Nola
-				</button>
-			</div>
-			`).join('');
-
-			const seedGrid = document.getElementById('shopSeedsGrid');
-			seedGrid.innerHTML = SEEDS.map(sd => `
-			<div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-2.5 flex flex-col justify-between">
-				<div class="flex items-center gap-2">
-					<span class="text-2xl">${sd.icon}</span>
-					<div>
-						<div class="text-xs font-extrabold text-white">${sd.name}</div>
-						<div class="text-[10px] text-lime-300">Đang có: ${state.seeds[sd.id] || 0}</div>
-					</div>
-				</div>
-				<button onclick="buySeed('${sd.id}')" class="mt-2 w-full py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
-					Mua ${sd.price} Nola
-				</button>
-			</div>
-			`).join('');
-			}
-
-			function buyReadyFood(recipeId) {
-			const rec = RECIPES.find(r => r.id === recipeId);
-			if (!rec) return;
-			if (state.coins < rec.shopPrice) {
-    showToast('❌ Không đủ Nola rồi! Chơi trò chơi hoặc làm nhiệm vụ để kiếm thêm nhé!');
+function buyReadyFood(recipeId) {
+  const rec = RECIPES.find(r => r.id === recipeId);
+  if (!rec) return;
+  if (state.coins < rec.shopPrice) {
+    showToast('❌ Không đủ Nola!');
     return;
   }
   state.coins -= rec.shopPrice;
   state.cookedTray.push({ uid: Date.now() + Math.random(), recipeId: rec.id });
   audio.playSfx('coin');
-  showToast(`🛍️ Đã mua ${rec.name}! Bấm "Bàn ăn" để đút cho Snoopy!`);
+  showToast(`🛍️ Đã mua ${rec.name} — Sẵn sàng tại Bàn ăn!`);
   updateHUD();
   renderShopModal();
 }
 
-function buyIngredient(id) {
-  const ing = INGREDIENTS[id];
+function buyIngredient(ingId) {
+  const ing = INGREDIENTS[ingId];
+  if (!ing) return;
   if (state.coins < ing.price) {
-    showToast('❌ Không đủ Nola rồi!');
+    showToast('❌ Không đủ Nola!');
     return;
   }
   state.coins -= ing.price;
-  state.fridge[id] = (state.fridge[id] || 0) + 1;
+  state.fridge[ingId] = (state.fridge[ingId] || 0) + 1;
   audio.playSfx('coin');
-  showToast(`🛒 Đã mua 1 ${ing.name} cất vào Tủ lạnh!`);
+  showToast(`🧊 Đã mua ${ing.name} bỏ vào Tủ lạnh!`);
   updateHUD();
   renderShopModal();
 }
 
 function buySeed(seedId) {
   const sd = SEEDS.find(s => s.id === seedId);
+  if (!sd) return;
   if (state.coins < sd.price) {
-    showToast('❌ Không đủ Nola rồi!');
+    showToast('❌ Không đủ Nola!');
     return;
   }
   state.coins -= sd.price;
   state.seeds[seedId] = (state.seeds[seedId] || 0) + 1;
-  state.selectedSeed = seedId;
   audio.playSfx('coin');
-  showToast(`🌱 Đã mua 1 ${sd.name}!`);
+  showToast(`🌱 Đã mua ${sd.name}!`);
   updateHUD();
   renderShopModal();
 }
 
 function openGardenModal() {
   if (state.isSleeping) {
-    showToast('💤 Snoopy đang ngủ! Hãy đánh thức Snoopy trước nhé.');
+    showToast('💤 Snoopy đang ngủ!');
     return;
   }
+  if (state.scene !== 3) switchScene(3);
   renderGardenModal();
   openModal('gardenModal');
 }
 
 function renderGardenModal() {
-  const bag = document.getElementById('seedBagUI');
-  bag.innerHTML = SEEDS.map(sd => {
+  const plotsEl = document.getElementById('gardenPlotsUI');
+  plotsEl.innerHTML = state.plots.map((p, idx) => {
+    const ing = p.crop ? INGREDIENTS[p.crop] : null;
+    let statusText = 'Ô đất trống';
+    let btnLabel = 'Gieo hạt';
+    let btnColor = 'bg-lime-600 hover:bg-lime-500 text-white';
+
+    if (p.crop && p.progress < 100) {
+      statusText = `${ing.icon} ${ing.name} (${Math.floor(p.progress)}%)`;
+      btnLabel = p.watered ? 'Đang lớn...' : '💧 Tưới nước';
+      btnColor = p.watered ? 'bg-slate-700 text-slate-300' : 'bg-sky-500 hover:bg-sky-400 text-slate-950';
+    } else if (p.crop && p.progress >= 100) {
+      statusText = `✨ Chín rồi: ${ing.icon} ${ing.name}`;
+      btnLabel = '🧺 Thu hoạch';
+      btnColor = 'bg-amber-400 hover:bg-amber-300 text-slate-950';
+    }
+
+    return `
+      <div class="bg-slate-800/85 border border-lime-500/30 rounded-2xl p-3 flex flex-col justify-between gap-2">
+        <div class="text-xs font-extrabold text-lime-200">Ô #${idx + 1}</div>
+        <div class="text-xs text-slate-200">${statusText}</div>
+        <button onclick="interactGardenPlot(${idx})" class="w-full py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${btnColor}">
+          ${btnLabel}
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  const bagEl = document.getElementById('seedBagUI');
+  bagEl.innerHTML = SEEDS.map(sd => {
     const cnt = state.seeds[sd.id] || 0;
     const active = state.selectedSeed === sd.id;
     return `
-      <button onclick="state.selectedSeed='${sd.id}'; renderGardenModal();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border ${active ? 'bg-lime-600 border-lime-300 text-white' : 'bg-slate-900 border-slate-600 text-slate-300'}">
-				${sd.icon} ${sd.name} (x${cnt})
-			</button>
-			`;
-			}).join('');
+      <button onclick="state.selectedSeed='${sd.id}'; renderGardenModal();"
+        class="px-2.5 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 ${active ? 'bg-lime-600/40 border-lime-300 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'}">
+        <span>${sd.icon}</span>
+        <span>${sd.name}</span>
+        <span class="text-amber-300">x${cnt}</span>
+      </button>
+    `;
+  }).join('');
+}
 
-			const plotsUI = document.getElementById('gardenPlotsUI');
-			plotsUI.innerHTML = state.plots.map(p => {
-			if (!p.crop) {
-			return `
-			<div class="bg-slate-800/90 border border-dashed border-slate-600 rounded-2xl p-3 flex flex-col items-center justify-between gap-2">
-				<div class="text-xs text-slate-400">Ô đất trống #${p.id + 1}</div>
-				<button onclick="plantPlot(${p.id})" class="w-full py-1.5 rounded-xl bg-lime-600 hover:bg-lime-500 text-white text-xs font-extrabold">🌱 Gieo hạt</button>
-			</div>
-			`;
-			}
-			const ing = INGREDIENTS[p.crop];
-			const ready = p.progress >= 100;
-			return `
-			<div class="bg-slate-800/90 border ${ready ? 'border-emerald-400' : 'border-slate-700'} rounded-2xl p-3 flex flex-col items-center justify-between gap-2">
-				<div class="text-2xl">${ready ? ing.icon : '🌿'}</div>
-				<div class="text-xs font-extrabold text-white">${ing.name} (${Math.round(p.progress)}%)</div>
-				${ready
-				? `<button onclick="harvestPlot(${p.id})" class="w-full py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">🧺 Thu hoạch</button>`
-				: `<button onclick="waterPlot(${p.id})" class="w-full py-1.5 rounded-xl ${p.watered ? 'bg-sky-900 text-sky-300' : 'bg-sky-600 hover:bg-sky-500 text-white'} text-xs font-extrabold">${p.watered ? '💧 Đã tưới' : '🚿 Tưới nước'}</button>`
-				}
-			</div>
-			`;
-			}).join('');
-			}
-
-			function plantPlot(id) {
-			const sd = SEEDS.find(s => s.id === state.selectedSeed);
-			if (!sd || (state.seeds[sd.id] || 0) <= 0) {
-			showToast('🌱 Hết hạt giống này rồi! Hãy mua thêm ở Siêu thị nhé!');
-			return;
-			}
-			state.seeds[sd.id] -= 1;
-			state.plots[id] = { id, crop: sd.crop, progress: 25, watered: false };
-			state.snoopy.farmAnimTimer = 45;
-			if (Math.random() < 0.45) {
+function getMuddyFromGarden() {
+  if (Math.random() < 0.45) {
     state.muddy = true;
-    state.cleanliness = Math.max(30, state.cleanliness - 15);
+    state.cleanliness = Math.max(15, state.cleanliness - 22);
+    showToast('🤎 Ui chao! Snoopy bị dính bùn đất ở vườn rồi — Hãy sang Phòng ngủ tắm bọt nhé!');
   }
-  audio.playSfx('jump');
-  addExp(8);
-  renderGardenModal();
-  updateHUD();
 }
 
-function waterPlot(id) {
-  const p = state.plots[id];
-  if (!p || !p.crop) return;
-  p.watered = true;
-  p.progress = Math.min(100, p.progress + 30);
-  state.snoopy.farmAnimTimer = 45;
-  audio.playSfx('jump');
-  addExp(6);
-  renderGardenModal();
+function interactGardenPlot(idx) {
+  const p = state.plots[idx];
+  state.snoopy.farmAnimTimer = 40;
+
+  if (!p.crop) {
+    const sdId = state.selectedSeed;
+    const sd = SEEDS.find(s => s.id === sdId);
+    if (!sd || (state.seeds[sdId] || 0) <= 0) {
+      showToast('❌ Hết hạt giống này rồi! Hãy mua thêm ở Siêu thị.');
+      return;
+    }
+    state.seeds[sdId] -= 1;
+    p.crop = sd.crop;
+    p.progress = 20;
+    p.watered = false;
+    audio.playSfx('jump');
+    getMuddyFromGarden();
+    showToast(`🌱 Đã gieo ${sd.name} vào Ô #${idx + 1}!`);
+  } else if (p.progress < 100) {
+    p.watered = true;
+    p.progress = Math.min(100, p.progress + 45);
+    audio.playSfx('bell');
+    getMuddyFromGarden();
+    showToast(`💧 Đã tưới nước! Cây lớn lên ${Math.floor(p.progress)}%!`);
+  } else {
+    const ing = INGREDIENTS[p.crop];
+    state.fridge[p.crop] = (state.fridge[p.crop] || 0) + 2;
+    p.crop = null;
+    p.progress = 0;
+    p.watered = false;
+    audio.playSfx('win');
+    addExp(18);
+    progressQuest('q_harvest', 1);
+    showToast(`🧺 Thu hoạch +2 ${ing.name} bỏ vào Tủ lạnh! (+18 EXP)`);
+  }
+
   updateHUD();
+  renderGardenModal();
 }
 
-function harvestPlot(id) {
-  const p = state.plots[id];
-  if (!p || !p.crop || p.progress < 100) return;
-  const ing = INGREDIENTS[p.crop];
-  state.fridge[p.crop] = (state.fridge[p.crop] || 0) + 2;
-  state.plots[id] = { id, crop: null, progress: 0, watered: false };
-  state.snoopy.farmAnimTimer = 50;
-  audio.playSfx('win');
-  addExp(16);
-  progressQuest('q_harvest', 1);
-  showToast(`🧺 Thu hoạch được 2 ${ing.name} cất vào Tủ lạnh! (+16 EXP)`);
-  updateHUD();
-  renderGardenModal();
-}
-
-function progressQuest(questId, delta) {
-  const q = state.quests.find(item => item.id === questId);
+function progressQuest(id, amt) {
+  const q = state.quests.find(x => x.id === id);
   if (!q || q.claimed) return;
-  q.current = Math.min(q.target, q.current + delta);
+  q.current = Math.min(q.target, q.current + amt);
   updateQuestBadge();
 }
 
 function updateQuestBadge() {
-  const claimable = state.quests.filter(q => !q.claimed && q.current >= q.target).length;
-			const badge = document.getElementById('questBadge');
-			if (claimable > 0) {
-			badge.textContent = claimable;
-			badge.classList.add('animate-bounce');
-			} else {
-			badge.textContent = '✓';
-			badge.classList.remove('animate-bounce');
-			}
-			}
+  const readyCount = state.quests.filter(q => !q.claimed && q.current >= q.target).length;
+  const badge = document.getElementById('questBadge');
+  badge.textContent = readyCount > 0 ? String(readyCount) : '!';
+  renderQuestsModal();
+}
 
-			function renderQuestsModal() {
-			const list = document.getElementById('questListUI');
-			list.innerHTML = state.quests.map(q => {
-			const done = q.current >= q.target;
-			return `
-			<div class="bg-slate-800/90 border ${done && !q.claimed ? 'border-amber-400' : 'border-slate-700'} rounded-2xl p-3 flex items-center justify-between gap-3">
-				<div>
-					<div class="text-xs sm:text-sm font-extrabold text-white">${q.title}</div>
-					<div class="text-xs text-slate-300 mt-0.5">
-						Tiến độ: <b class="text-amber-300">${q.current}/${q.target}</b> • Thưởng: <b class="text-amber-300">+${q.rewardCoins} Nola</b> & <b class="text-emerald-300">+${q.rewardExp} EXP</b>
-					</div>
-				</div>
-				${q.claimed
-				? `<span class="px-3 py-1.5 rounded-xl bg-slate-700 text-slate-400 text-xs font-bold">Đã nhận</span>`
-				: (done
-				? `<button onclick="claimQuest('${q.id}')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow cursor-pointer">Nhận thưởng</button>`
-				: `<span class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 text-xs font-bold">Đang làm</span>`
-				)
-				}
-			</div>
-			`;
-			}).join('');
-			}
+function renderQuestsModal() {
+  const el = document.getElementById('questListUI');
+  if (!el) return;
+  el.innerHTML = state.quests.map(q => {
+    const done = q.current >= q.target;
+    return `
+      <div class="bg-slate-800/85 border border-slate-700 rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-white">${q.title}</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">Tiến độ: <b class="text-amber-300">${q.current}/${q.target}</b> • Thưởng: <b class="text-amber-300">+${q.rewardCoins} Nola</b> & +${q.rewardExp} EXP</div>
+        </div>
+        <button onclick="claimQuest('${q.id}')" ${done && !q.claimed ? '' : 'disabled'}
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 ${q.claimed ? 'bg-slate-700 text-slate-400' : done ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer' : 'bg-slate-900 text-slate-500'}">
+          ${q.claimed ? 'Đã nhận' : done ? 'Nhận quà' : 'Đang làm'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
 
-			function claimQuest(id) {
-			const q = state.quests.find(item => item.id === id);
-			if (!q || q.claimed || q.current < q.target) return;
+function claimQuest(id) {
+  const q = state.quests.find(x => x.id === id);
+  if (!q || q.claimed || q.current < q.target) return;
   q.claimed = true;
   state.coins += q.rewardCoins;
   audio.playSfx('win');
   addExp(q.rewardExp);
-  showToast(`🏆 Nhận thưởng nhiệm vụ: +${q.rewardCoins} Nola & +${q.rewardExp} EXP!`);
-  updateQuestBadge();
-  renderQuestsModal();
+  showToast(`🎉 Nhận thưởng nhiệm vụ: +${q.rewardCoins} Nola & +${q.rewardExp} EXP!`);
   updateHUD();
+  updateQuestBadge();
+}
+
+// 6 MINIGAMES HUB
+let mgInterval = null;
+let mgAnimFrame = null;
+
+function closeMinigameModal() {
+  clearInterval(mgInterval);
+  cancelAnimationFrame(mgAnimFrame);
+  closeModal('minigameModal');
+}
+
+function rewardMinigameWin(gameKey, label) {
+  clearInterval(mgInterval);
+  cancelAnimationFrame(mgAnimFrame);
+  const lvl = state.mgLevels[gameKey] || 1;
+  const reward = 5 + Math.min(5, lvl - 1);
+  state.coins += reward;
+  state.mgLevels[gameKey] = lvl + 1;
+  state.happiness = Math.min(100, state.happiness + 12);
+  audio.playSfx('win');
+  addExp(22);
+  progressQuest('q_play', 1);
+  updateHUD();
+
+  const body = document.getElementById('minigameBody');
+  body.innerHTML = `
+    <div class="text-center space-y-3 py-4">
+      <div class="text-5xl">🏆</div>
+      <div class="text-xl font-extrabold text-amber-300">Chiến Thắng ${label}! (Cấp ${lvl} → ${lvl + 1})</div>
+      <div class="text-sm text-emerald-300 font-bold">Bạn nhận được +${reward} Nola (N) & +22 EXP!</div>
+      <button onclick="startMinigame('${gameKey}')" class="px-5 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm cursor-pointer">
+        Chơi ván tiếp theo (Khó hơn!)
+      </button>
+    </div>
+  `;
+}
+
+function startMinigame(type) {
+  clearInterval(mgInterval);
+  cancelAnimationFrame(mgAnimFrame);
+  document.querySelectorAll('.mg-tab').forEach(b => {
+    b.className = 'mg-tab px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-700 text-slate-200';
+  });
+  const activeTab = document.getElementById('tabMg_' + type);
+  if (activeTab) activeTab.className = 'mg-tab px-2 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white';
+
+  const body = document.getElementById('minigameBody');
+  const lvl = state.mgLevels[type] || 1;
+
+  if (type === 'xo') {
+    let board = Array(9).fill(null);
+    let turn = 'X';
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const checkW = (b) => {
+      for (const [a,c,d] of wins) if (b[a] && b[a]===b[c] && b[a]===b[d]) return b[a];
+      return b.every(Boolean) ? 'DRAW' : null;
+    };
+    const renderXO = () => {
+      body.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-300 mb-2">Cờ X-O Giáng Sinh • Cấp ${lvl} (Bạn là ❌)</div>
+        <div class="grid grid-cols-3 gap-2 w-52 h-52">
+          ${board.map((v, i) => `
+            <button onclick="window.__xoClick(${i})" class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-3xl font-black flex items-center justify-center">
+              ${v === 'X' ? '❌' : v === 'O' ? '⭕' : ''}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    };
+    window.__xoClick = (i) => {
+      if (board[i] || turn !== 'X') return;
+      board[i] = 'X';
+      audio.playSfx('jump');
+      let res = checkW(board);
+      if (res === 'X') return rewardMinigameWin('xo', 'Cờ X-O');
+      if (res === 'DRAW') {
+        showToast('🤝 Hòa cờ! Chơi lại nhé!');
+        return startMinigame('xo');
+      }
+      turn = 'O';
+      renderXO();
+      setTimeout(() => {
+        const empty = board.map((v, idx) => v ? null : idx).filter(v => v !== null);
+        if (empty.length > 0) {
+          const pick = (lvl >= 2 && Math.random() < 0.65) ? empty[Math.floor(empty.length / 2)] : empty[Math.floor(Math.random() * empty.length)];
+          board[pick] = 'O';
+        }
+        res = checkW(board);
+        if (res === 'O') {
+          showToast('⭕ Máy thắng mất rồi! Thử lại nhé!');
+          startMinigame('xo');
+          return;
+        }
+        if (res === 'DRAW') {
+          showToast('🤝 Hòa cờ!');
+          startMinigame('xo');
+          return;
+        }
+        turn = 'X';
+        renderXO();
+      }, 240);
+    };
+    renderXO();
+  } else if (type === 'puzzle') {
+    let tiles = [1,2,3,4,5,6,7,8,null];
+    for (let s = 0; s < 14 + lvl * 4; s++) {
+      const eIdx = tiles.indexOf(null);
+      const r = Math.floor(eIdx / 3), c = eIdx % 3;
+      const nb = [];
+      if (r > 0) nb.push((r - 1) * 3 + c);
+      if (r < 2) nb.push((r + 1) * 3 + c);
+      if (c > 0) nb.push(r * 3 + (c - 1));
+      if (c < 2) nb.push(r * 3 + (c + 1));
+      const pick = nb[Math.floor(Math.random() * nb.length)];
+      [tiles[eIdx], tiles[pick]] = [tiles[pick], tiles[eIdx]];
+    }
+    const icons = ['','🎄','🎅','⛄','🔔','🎁','🌟','❄️','🦌'];
+    const renderPuz = () => {
+      body.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-300 mb-2">Xếp Hình Số 1→8 • Cấp ${lvl}</div>
+        <div class="grid grid-cols-3 gap-2 w-52 h-52">
+          ${tiles.map((v, i) => `
+            <button onclick="window.__puzMove(${i})" class="rounded-2xl ${v ? 'bg-emerald-700/80 hover:bg-emerald-600 border border-emerald-400/50' : 'bg-slate-900/60 border border-dashed border-slate-700'} flex flex-col items-center justify-center font-black">
+              ${v ? `<span class="text-xl">${icons[v]}</span><span class="text-xs text-amber-200">${v}</span>` : ''}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    };
+    window.__puzMove = (i) => {
+      const eIdx = tiles.indexOf(null);
+      const r1 = Math.floor(i / 3), c1 = i % 3;
+      const r2 = Math.floor(eIdx / 3), c2 = eIdx % 3;
+      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+        [tiles[i], tiles[eIdx]] = [tiles[eIdx], tiles[i]];
+        audio.playSfx('jump');
+        renderPuz();
+        if ([1,2,3,4,5,6,7,8,null].every((val, idx) => tiles[idx] === val)) {
+          rewardMinigameWin('puzzle', 'Xếp Hình');
+        }
+      }
+    };
+    renderPuz();
+  } else if (type === 'bounce') {
+    body.innerHTML = `<div class="text-xs font-extrabold text-amber-300 mb-1.5">Chọi Bóng Giáng Sinh • Cấp ${lvl} (Mục tiêu: ${5 + lvl} điểm)</div><canvas id="mgCanvas" width="380" height="250" class="rounded-2xl bg-slate-950 border border-slate-700 max-w-full touch-none"></canvas>`;
+    const c = document.getElementById('mgCanvas');
+    const g = c.getContext('2d');
+    let bx = 190, by = 120, vx = 2.6 + lvl * 0.4, vy = -2.8 - lvl * 0.35;
+    let px = 150, score = 0, target = 5 + lvl;
+    c.onpointermove = (e) => {
+      const rect = c.getBoundingClientRect();
+      px = (e.clientX - rect.left) * (c.width / rect.width) - 42;
+    };
+    const step = () => {
+      g.clearRect(0, 0, c.width, c.height);
+      bx += vx; by += vy;
+      if (bx < 10 || bx > c.width - 10) vx *= -1;
+      if (by < 10) vy *= -1;
+      if (by > c.height - 24 && by < c.height - 12 && bx > px && bx < px + 84) {
+        vy = -Math.abs(vy);
+        score++;
+        audio.playSfx('jump');
+        if (score >= target) return rewardMinigameWin('bounce', 'Chọi Bóng');
+      }
+      if (by > c.height + 15) {
+        bx = 190; by = 100; vy = 2.8; score = Math.max(0, score - 1);
+      }
+      g.fillStyle = '#facc15';
+      g.beginPath(); g.arc(bx, by, 10, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ef4444';
+      g.beginPath(); g.roundRect(Math.max(0, Math.min(c.width - 84, px)), c.height - 16, 84, 10, 5); g.fill();
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 13px Quicksand';
+      g.fillText(`Điểm: ${score}/${target}`, 12, 22);
+      mgAnimFrame = requestAnimationFrame(step);
+    };
+    step();
+  } else if (type === 'snowball') {
+    body.innerHTML = `<div class="text-xs font-extrabold text-amber-300 mb-1.5">Ném Tuyết Vào Mục Tiêu • Cấp ${lvl} (Trúng ${4 + lvl} lần)</div><canvas id="mgCanvas" width="380" height="250" class="rounded-2xl bg-sky-950 border border-slate-700 max-w-full touch-none"></canvas>`;
+    const c = document.getElementById('mgCanvas');
+    const g = c.getContext('2d');
+    let tx = 190, ty = 75, dir = 1, hits = 0, need = 4 + lvl;
+    c.onpointerdown = (e) => {
+      const rect = c.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (c.width / rect.width);
+      const y = (e.clientY - rect.top) * (c.height / rect.height);
+      audio.playSfx('throw');
+      if (Math.hypot(x - tx, y - ty) < 34) {
+        hits++;
+        audio.playSfx('win');
+        if (hits >= need) return rewardMinigameWin('snowball', 'Ném Tuyết');
+      }
+    };
+    const step = () => {
+      g.clearRect(0, 0, c.width, c.height);
+      tx += dir * (1.8 + lvl * 0.55);
+      if (tx < 35 || tx > c.width - 35) dir *= -1;
+      g.font = '34px sans-serif';
+      g.textAlign = 'center';
+      g.fillText('⛄', tx, ty + 12);
+      g.textAlign = 'left';
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 13px Quicksand';
+      g.fillText(`Trúng: ${hits}/${need} (Bấm vào Người tuyết)`, 12, 22);
+      mgAnimFrame = requestAnimationFrame(step);
+    };
+    step();
+  } else if (type === 'catch') {
+    body.innerHTML = `<div class="text-xs font-extrabold text-amber-300 mb-1.5">Hứng Quà Giáng Sinh • Cấp ${lvl} (Hứng ${6 + lvl} hộp quà)</div><canvas id="mgCanvas" width="380" height="250" class="rounded-2xl bg-indigo-950 border border-slate-700 max-w-full touch-none"></canvas>`;
+    const c = document.getElementById('mgCanvas');
+    const g = c.getContext('2d');
+    let basketX = 160, caught = 0, need = 6 + lvl;
+    let gift = { x: 60 + Math.random() * 260, y: 10, vy: 2.2 + lvl * 0.45 };
+    c.onpointermove = (e) => {
+      const rect = c.getBoundingClientRect();
+      basketX = (e.clientX - rect.left) * (c.width / rect.width) - 36;
+    };
+    const step = () => {
+      g.clearRect(0, 0, c.width, c.height);
+      gift.y += gift.vy;
+      if (gift.y > c.height - 28 && gift.x > basketX && gift.x < basketX + 72) {
+        caught++;
+        audio.playSfx('coin');
+        gift = { x: 40 + Math.random() * (c.width - 80), y: 10, vy: 2.2 + lvl * 0.45 };
+        if (caught >= need) return rewardMinigameWin('catch', 'Hứng Quà');
+      } else if (gift.y > c.height) {
+        gift = { x: 40 + Math.random() * (c.width - 80), y: 10, vy: 2.2 + lvl * 0.45 };
+      }
+      g.font = '26px sans-serif';
+      g.fillText('🎁', gift.x - 13, gift.y);
+      g.fillStyle = '#f59e0b';
+      g.beginPath(); g.roundRect(Math.max(0, Math.min(c.width - 72, basketX)), c.height - 20, 72, 14, 6); g.fill();
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 13px Quicksand';
+      g.fillText(`Đã hứng: ${caught}/${need}`, 12, 22);
+      mgAnimFrame = requestAnimationFrame(step);
+    };
+    step();
+  } else if (type === 'memory') {
+    const pool = ['🎄','🎅','⛄','🔔','🎁','🌟'];
+    const deck = [...pool, ...pool].sort(() => Math.random() - 0.5);
+    let revealed = [], matched = [];
+    const renderMem = () => {
+      body.innerHTML = `
+        <div class="text-xs font-extrabold text-amber-300 mb-2">Lật Thẻ Giáng Sinh • Cấp ${lvl}</div>
+        <div class="grid grid-cols-4 gap-2 w-64">
+          ${deck.map((ic, idx) => {
+            const open = revealed.includes(idx) || matched.includes(idx);
+            return `<button onclick="window.__memFlip(${idx})" class="h-14 rounded-xl ${open ? 'bg-amber-500/30 border-amber-300' : 'bg-slate-800 hover:bg-slate-700 border-slate-600'} border text-2xl flex items-center justify-center">${open ? ic : '❓'}</button>`;
+          }).join('')}
+        </div>
+      `;
+    };
+    window.__memFlip = (idx) => {
+      if (revealed.includes(idx) || matched.includes(idx) || revealed.length >= 2) return;
+      revealed.push(idx);
+      audio.playSfx('jump');
+      renderMem();
+      if (revealed.length === 2) {
+        const [a, b] = revealed;
+        if (deck[a] === deck[b]) {
+          matched.push(a, b);
+          revealed = [];
+          if (matched.length === deck.length) return rewardMinigameWin('memory', 'Lật Thẻ');
+          renderMem();
+        } else {
+          setTimeout(() => { revealed = []; renderMem(); }, 550);
+        }
+      }
+    };
+    renderMem();
+  }
 }
 
 /**
  * ============================================================================
- * 13. KHU VUI CHƠI - 6 TRÒ CHƠI GIÁNG SINH (ĐỘ KHÓ TĂNG DẦN THEO CẤP)
+ * 12. VÒNG LẶP CHÍNH, THỜI GIAN, ĐỘ TUỔI (1 -> 101), KÊU ĐÓI & HUD
  * ============================================================================
  */
-let activeMinigameLoop = null;
-let activeMinigameKeyHandler = null;
+function addExp(pts) {
+  state.exp += pts;
+  while (state.exp >= state.expToNext && state.age < state.maxAge) {
+    state.exp -= state.expToNext;
+    state.age += 1;
+    state.expToNext = Math.min(250, 100 + (state.age - 1) * 3);
+    audio.playSfx('win');
+    showToast(`🎂 Chúc mừng! Snoopy đã lên ${state.age} Tuổi!`);
+  }
+  if (state.age >= state.maxAge) {
+    state.age = state.maxAge;
+    state.exp = Math.min(state.exp, state.expToNext);
+  }
+}
+
+function updateHUD() {
+  document.getElementById('ageDisplay').textContent = `${state.age} Tuổi`;
+  const pct = Math.min(100, Math.round((state.exp / state.expToNext) * 100));
+  document.getElementById('expBar').style.width = `${pct}%`;
+  document.getElementById('expText').textContent = `${state.exp}/${state.expToNext}`;
+
+  document.getElementById('hungerVal').textContent = `${Math.round(state.hunger)}%`;
+  document.getElementById('hungerBar').style.width = `${state.hunger}%`;
+
+  document.getElementById('energyVal').textContent = `${Math.round(state.energy)}%`;
+  document.getElementById('energyBar').style.width = `${state.energy}%`;
+
+  document.getElementById('happyVal').textContent = `${Math.round(state.happiness)}%`;
+  document.getElementById('happyBar').style.width = `${state.happiness}%`;
+
+  const cleanPct = Math.max(0, Math.min(100, Math.round(state.cleanliness)));
+  document.getElementById('cleanVal').textContent = `${cleanPct}%`;
+  document.getElementById('cleanBar').style.width = `${cleanPct}%`;
+
+  document.getElementById('coinDisplay').textContent = state.coins;
+  document.getElementById('foodCountBadge').textContent = state.cookedTray.length;
+
+  const mins = state.gameMinutes % (24 * 60);
+  const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+  const mm = String(mins % 60).padStart(2, '0');
+  document.getElementById('clockTime').textContent = `${hh}:${mm}`;
+  document.getElementById('dayDisplay').textContent = `Ngày ${state.day}`;
+
+  const hourNum = Math.floor(mins / 60);
+  const isNight = hourNum >= 18 || hourNum < 6;
+  document.getElementById('clockIcon').textContent = isNight ? '🌙' : '☀️';
+
+  document.getElementById('hungerAlertBanner').classList.toggle('hidden', state.hunger > 35);
+  document.getElementById('sleepAlertBanner').classList.toggle('hidden', state.isSleeping || !(hourNum >= 21 || state.energy < 25));
+
+  if (state.hunger <= 30 && !state.isSleeping && state.hungryCryCooldown <= 0) {
+    state.hungryCryCooldown = 14;
+    state.snoopy.cryAnimTimer = 55;
+    audio.playHungryCry();
+    spawnHearts(state.snoopy.x, getGroundY() - 95, '🍗');
+  }
+}
+
+document.getElementById('btnFastTime').addEventListener('click', () => {
+  state.fastTime = !state.fastTime;
+  showToast(state.fastTime ? '⏩ Đang tua nhanh thời gian!' : '⏱️ Trở lại tốc độ thời gian thường.');
+});
+
+setInterval(() => {
+  const addMin = state.fastTime ? 15 : 2;
+  state.gameMinutes += addMin;
+  if (state.gameMinutes >= 24 * 60) {
+    state.gameMinutes -= 24 * 60;
+    state.day += 1;
+  }
+
+  if (state.bellCooldown > 0) state.bellCooldown--;
+  if (state.hungryCryCooldown > 0) state.hungryCryCooldown--;
+  if (state.giftCooldown > 0) {
+    state.giftCooldown--;
+    if (state.giftCooldown === 0) {
+      document.getElementById('giftReadyDot').classList.remove('hidden');
+    }
+  }
+
+  state.plots.forEach(p => {
+    if (p.crop && p.progress < 100) {
+      p.progress = Math.min(100, p.progress + (p.watered ? 12 : 5));
+    }
+  });
+
+  if (state.isSleeping) {
+    state.energy = Math.min(100, state.energy + 6);
+    state.hunger = Math.max(0, state.hunger - 0.8);
+  } else {
+    state.hunger = Math.max(0, state.hunger - 0.7);
+    state.energy = Math.max(0, state.energy - 0.5);
+    state.happiness = Math.max(0, state.happiness - 0.4);
+    if (!state.muddy) {
+      state.cleanliness = Math.max(20, state.cleanliness - 0.35);
+    }
+  }
+
+  updateHUD();
+  saveAccountProgress(false);
+}, 2000);
 
 function openModal(id) {
   document.getElementById(id).classList.remove('hidden');
-  if (id === 'questModal') renderQuestsModal();
 }
-
 function closeModal(id) {
   document.getElementById(id).classList.add('hidden');
-  if (id === 'wardrobeModal' && previewRafId) {
-			cancelAnimationFrame(previewRafId);
-			previewRafId = null;
-			}
-			}
+}
 
-			function closeMinigameModal() {
-			stopMinigameLoops();
-			closeModal('minigameModal');
-			}
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'floating-toast glass-panel border-amber-400/70 bg-slate-950/95 text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-xl text-center';
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 1700);
+}
 
-			function stopMinigameLoops() {
-			if (activeMinigameLoop) {
-			cancelAnimationFrame(activeMinigameLoop);
-			clearInterval(activeMinigameLoop);
-			activeMinigameLoop = null;
-			}
-			if (activeMinigameKeyHandler) {
-			window.removeEventListener('keydown', activeMinigameKeyHandler);
-			activeMinigameKeyHandler = null;
-			}
-			}
+function updateSimulation() {
+  const s = state.snoopy;
+  const speed = state.sledRideTimer > 0 ? 6.8 : 4.2;
 
-			function rewardMinigameWin(gameKey, title) {
-			state.mgLevels[gameKey] = (state.mgLevels[gameKey] || 1) + 1;
-			const lvl = state.mgLevels[gameKey];
-			const bonus = 5 + Math.min(10, lvl - 1);
-			state.coins += bonus;
-			state.happiness = Math.min(100, state.happiness + 12);
-			state.snoopy.playAnimTimer = 50;
-			audio.playSfx('win');
-			addExp(22);
-			progressQuest('q_play', 1);
-			showToast(`🎉 Thắng ${title} (Cấp ${lvl - 1})! +${bonus} Nola! Lên Cấp ${lvl} (Khó hơn)!`);
-			updateHUD();
-			}
+  if (state.sledRideTimer > 0) state.sledRideTimer--;
+  if (state.bathAnimTimer > 0) state.bathAnimTimer--;
 
-			function startMinigame(type) {
-			stopMinigameLoops();
-			document.querySelectorAll('.mg-tab').forEach(btn => {
-			btn.className = 'mg-tab px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-700 text-slate-200';
-			});
-			const activeTab = document.getElementById('tabMg_' + type);
-			if (activeTab) activeTab.className = 'mg-tab px-2 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white';
-
-			const body = document.getElementById('minigameBody');
-			body.innerHTML = '';
-
-			if (type === 'xo') initTicTacToe(body);
-			else if (type === 'puzzle') initSlidePuzzle(body);
-			else if (type === 'bounce') initBallBounce(body);
-			else if (type === 'snowball') initSnowballThrow(body);
-			else if (type === 'catch') initGiftCatch(body);
-			else if (type === 'memory') initMemoryFlip(body);
-			}
-
-			// 1. XO
-			function initTicTacToe(container) {
-			const lvl = state.mgLevels.xo || 1;
-			let board = Array(9).fill(null);
-			let gameOver = false;
-
-			container.innerHTML = `
-			<div class="text-center mb-2">
-				<div class="text-sm font-extrabold text-amber-300">Cờ X-O Giáng Sinh • Cấp độ ${lvl}</div>
-				<div id="xoStatus" class="text-xs text-slate-300">Bạn là ❌ — Snoopy là ⭕</div>
-			</div>
-			<div id="xoGrid" class="grid grid-cols-3 gap-2 w-56 h-56"></div>
-			<button onclick="startMinigame('xo')" class="mt-3 px-4 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">Ván mới</button>
-			`;
-
-			const grid = document.getElementById('xoGrid');
-			const statusEl = document.getElementById('xoStatus');
-
-			function checkWinner(b) {
-			const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-			for (const [a,c,d] of lines) {
-			if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
-			}
-			return b.every(Boolean) ? 'draw' : null;
-			}
-
-			function aiMove() {
-			const empty = board.map((v, i) => v ? null : i).filter(v => v !== null);
-			if (!empty.length) return;
-			let choice = null;
-			if (lvl >= 2) {
-			for (const idx of empty) {
-			const copy = [...board]; copy[idx] = 'O';
-			if (checkWinner(copy) === 'O') { choice = idx; break; }
-			}
-			}
-			if (choice === null && lvl >= 1) {
-			for (const idx of empty) {
-			const copy = [...board]; copy[idx] = 'X';
-			if (checkWinner(copy) === 'X') { choice = idx; break; }
-			}
-			}
-			if (choice === null) choice = empty[Math.floor(Math.random() * empty.length)];
-			board[choice] = 'O';
-			renderBoard();
-			const res = checkWinner(board);
-			if (res === 'O') { gameOver = true; statusEl.textContent = '🐶 Snoopy thắng rồi! Thử lại nhé!'; }
-			else if (res === 'draw') { gameOver = true; statusEl.textContent = '🤝 Hòa nhau!'; }
-			}
-
-			function renderBoard() {
-			grid.innerHTML = board.map((val, idx) => `
-			<button class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-3xl font-extrabold flex items-center justify-center" data-idx="${idx}">
-				${val === 'X' ? '❌' : (val === 'O' ? '⭕' : '')}
-			</button>
-			`).join('');
-			grid.querySelectorAll('button').forEach(btn => {
-			btn.addEventListener('click', () => {
-			const i = Number(btn.dataset.idx);
-			if (gameOver || board[i]) return;
-			board[i] = 'X';
-			renderBoard();
-			const res = checkWinner(board);
-			if (res === 'X') {
-			gameOver = true;
-			statusEl.textContent = '🎉 Bạn thắng rồi!';
-			rewardMinigameWin('xo', 'Cờ X-O');
-			return;
-			}
-			if (res === 'draw') {
-			gameOver = true;
-			statusEl.textContent = '🤝 Hòa nhau!';
-			return;
-			}
-			aiMove();
-			});
-			});
-			}
-			renderBoard();
-			}
-
-			// 2. Slide Puzzle
-			function initSlidePuzzle(container) {
-			const lvl = state.mgLevels.puzzle || 1;
-			let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-			const shuffleSteps = 12 + lvl * 8;
-			let emptyIdx = 8;
-			for (let s = 0; s < shuffleSteps; s++) {
-    const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
-    const dirs = [];
-    if (r > 0) dirs.push(emptyIdx - 3);
-    if (r < 2) dirs.push(emptyIdx + 3);
-    if (c > 0) dirs.push(emptyIdx - 1);
-    if (c < 2) dirs.push(emptyIdx + 1);
-    const next = dirs[Math.floor(Math.random() * dirs.length)];
-    [tiles[emptyIdx], tiles[next]] = [tiles[next], tiles[emptyIdx]];
-    emptyIdx = next;
+  let moveDir = 0;
+  if (!state.isSleeping) {
+    if (keys.left) moveDir = -1;
+    else if (keys.right) moveDir = 1;
+    else if (s.targetX !== null) {
+      const dx = s.targetX - s.x;
+      if (Math.abs(dx) > 4) moveDir = Math.sign(dx);
+      else s.targetX = null;
+    }
   }
 
-  container.innerHTML = `
-    <div class="text-center mb-2">
-				<div class="text-sm font-extrabold text-amber-300">Xếp Hình Số Noel (1 → 8) • Cấp độ ${lvl}</div>
-				<div id="pzStatus" class="text-xs text-slate-300">Bấm ô cạnh ô trống để trượt</div>
-			</div>
-			<div id="pzGrid" class="grid grid-cols-3 gap-2 w-56 h-56"></div>
-			<button onclick="startMinigame('puzzle')" class="mt-3 px-4 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">Xáo lại</button>
-			`;
+  if (moveDir !== 0) {
+    s.dir = moveDir;
+    s.x += moveDir * speed;
+    s.isMoving = true;
+    s.walkFrame += 0.16;
+  } else {
+    s.isMoving = false;
+  }
 
-			function drawPz() {
-			const grid = document.getElementById('pzGrid');
-			grid.innerHTML = tiles.map((num, idx) => `
-			<button class="rounded-2xl font-extrabold text-xl flex items-center justify-center ${num === 0 ? 'bg-slate-900/40 border border-dashed border-slate-700' : 'bg-gradient-to-br from-red-600 to-amber-600 text-white shadow'}" data-idx="${idx}">
-				${num === 0 ? '' : num}
-			</button>
-			`).join('');
-			grid.querySelectorAll('button').forEach(btn => {
-			btn.addEventListener('click', () => {
-			const idx = Number(btn.dataset.idx);
-			const eIdx = tiles.indexOf(0);
-			const dist = Math.abs(Math.floor(idx / 3) - Math.floor(eIdx / 3)) + Math.abs((idx % 3) - (eIdx % 3));
-			if (dist === 1) {
-			[tiles[idx], tiles[eIdx]] = [tiles[eIdx], tiles[idx]];
-			drawPz();
-			if ([1,2,3,4,5,6,7,8,0].every((v, i) => tiles[i] === v)) {
-			document.getElementById('pzStatus').textContent = '🎉 Hoàn thành xếp hình!';
-			rewardMinigameWin('puzzle', 'Xếp Hình');
-			}
-			}
-			});
-			});
-			}
-			drawPz();
-			}
+  const leftBound = state.leftDrawerOpen ? 196 : 56;
+  const rightBound = W - 44;
+  s.x = Math.max(leftBound, Math.min(rightBound, s.x));
 
-			// 3. Ball Bounce
-			function initBallBounce(container) {
-			const lvl = state.mgLevels.bounce || 1;
-			const targetHits = 4 + lvl * 2;
-			container.innerHTML = `
-			<div class="text-sm font-extrabold text-amber-300 mb-1">Chọi Bóng Giáng Sinh (Đỡ ${targetHits} lần) • Cấp ${lvl}</div>
-			<canvas id="mgBounceCanvas" width="380" height="250" class="rounded-2xl bg-slate-950 border border-slate-700 max-w-full touch-none"></canvas>
-			`;
-			const c = document.getElementById('mgBounceCanvas');
-			const g = c.getContext('2d');
-			let paddleX = 150, hits = 0, won = false;
-			let ball = { x: 190, y: 50, vx: (2.8 + lvl * 0.55) * (Math.random() < 0.5 ? -1 : 1), vy: 3.0 + lvl * 0.55, r: 10 };
+  if (s.y > 0 || s.vy > 0) {
+    s.y += s.vy;
+    s.vy -= 0.56;
+    if (s.y <= 0) {
+      s.y = 0;
+      s.vy = 0;
+    }
+  }
 
-  c.addEventListener('pointermove', (e) => {
-    const rect = c.getBoundingClientRect();
-    paddleX = ((e.clientX - rect.left) / rect.width) * c.width - 42;
+  if (s.cookAnimTimer > 0) s.cookAnimTimer--;
+  if (s.farmAnimTimer > 0) s.farmAnimTimer--;
+  if (s.playAnimTimer > 0) s.playAnimTimer--;
+  if (s.cryAnimTimer > 0) s.cryAnimTimer--;
+  if (s.bonkAnimTimer > 0) s.bonkAnimTimer--;
+
+  for (let i = s.heartParticles.length - 1; i >= 0; i--) {
+    const p = s.heartParticles[i];
+    p.y -= p.vy;
+    p.alpha -= 0.02;
+    if (p.alpha <= 0) s.heartParticles.splice(i, 1);
+  }
+
+  snowflakes.forEach(sf => {
+    sf.x += sf.vx + Math.sin(Date.now() * 0.001 + sf.phase) * 0.25;
+    sf.y += sf.vy;
+    if (sf.y > H) { sf.y = -8; sf.x = Math.random() * W; }
+    if (sf.x > W) sf.x = 0;
+    if (sf.x < 0) sf.x = W;
   });
 
-  function step() {
-    if (won) return;
-    g.clearRect(0, 0, c.width, c.height);
-    ball.x += ball.vx;
-    ball.y += ball.vy;
-    if (ball.x < ball.r || ball.x > c.width - ball.r) ball.vx *= -1;
-    if (ball.y < ball.r) ball.vy *= -1;
-    if (ball.y + ball.r >= c.height - 20 && ball.x >= paddleX && ball.x <= paddleX + 84 && ball.vy > 0) {
-			ball.vy *= -1;
-			hits++;
-			if (hits >= targetHits) {
-			won = true;
-			rewardMinigameWin('bounce', 'Chọi Bóng');
-			return;
-			}
-			}
-			if (ball.y > c.height + 15) {
-			hits = 0;
-			ball = { x: 190, y: 40, vx: (2.8 + lvl * 0.5) * (Math.random() < 0.5 ? -1 : 1), vy: 3.0 + lvl * 0.5, r: 10 };
+  if (state.scene === 0) {
+    santaSleigh.x += santaSleigh.speed;
+    if (santaSleigh.x > W + 160) santaSleigh.x = -260;
+
+    fallenStarSpawnTimer -= 1 / 60;
+    if (fallenStarSpawnTimer <= 0 && !fallenStar) {
+      fallenStarSpawnTimer = 18;
+      spawnFallenStarOutdoors();
     }
-    g.fillStyle = '#facc15';
-    g.beginPath(); g.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#ef4444';
-    g.beginPath(); g.roundRect(Math.max(0, Math.min(c.width - 84, paddleX)), c.height - 20, 84, 10, 5); g.fill();
-    g.fillStyle = '#e2e8f0';
-    g.font = 'bold 13px Quicksand';
-    g.fillText(`Đã đỡ: ${hits}/${targetHits}`, 12, 22);
-    activeMinigameLoop = requestAnimationFrame(step);
   }
-  activeMinigameLoop = requestAnimationFrame(step);
-}
 
-// 4. Snowball Throw
-function initSnowballThrow(container) {
-  const lvl = state.mgLevels.snowball || 1;
-  const goal = 5 + lvl * 2;
-  container.innerHTML = `
-    <div class="text-sm font-extrabold text-amber-300 mb-1">Ném Tuyết Trúng Mục Tiêu (${goal} lần) • Cấp ${lvl}</div>
-			<canvas id="mgSnowCanvas" width="380" height="250" class="rounded-2xl bg-sky-950 border border-slate-700 max-w-full touch-none"></canvas>
-			`;
-			const c = document.getElementById('mgSnowCanvas');
-			const g = c.getContext('2d');
-			let score = 0, won = false;
-			let target = { x: 190, y: 65, r: Math.max(16, 26 - lvl * 2), dir: 1, spd: 1.8 + lvl * 0.65 };
-			let balls = [];
-
-			c.addEventListener('pointerdown', (e) => {
-			if (won) return;
-			const rect = c.getBoundingClientRect();
-			const tx = ((e.clientX - rect.left) / rect.width) * c.width;
-			const ty = ((e.clientY - rect.top) / rect.height) * c.height;
-			const ang = Math.atan2(ty - 220, tx - 190);
-			audio.playSfx('throw');
-			balls.push({ x: 190, y: 220, vx: Math.cos(ang) * 7.5, vy: Math.sin(ang) * 7.5 });
-			});
-
-			function step() {
-			if (won) return;
-			g.clearRect(0, 0, c.width, c.height);
-			target.x += target.dir * target.spd;
-			if (target.x < 35 || target.x > c.width - 35) target.dir *= -1;
-
-    g.fillStyle = '#ef4444';
-    g.beginPath(); g.arc(target.x, target.y, target.r, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#ffffff';
-    g.beginPath(); g.arc(target.x, target.y, target.r * 0.55, 0, Math.PI * 2); g.fill();
-
-    for (let i = balls.length - 1; i >= 0; i--) {
-      const b = balls[i];
-      b.x += b.vx; b.y += b.vy;
-      g.fillStyle = '#ffffff';
-      g.beginPath(); g.arc(b.x, b.y, 6, 0, Math.PI * 2); g.fill();
-      if (Math.hypot(b.x - target.x, b.y - target.y) < target.r + 6) {
-        balls.splice(i, 1);
-        score++;
-        if (score >= goal) {
-          won = true;
-          rewardMinigameWin('snowball', 'Ném Tuyết');
-          return;
-        }
-      } else if (b.x < 0 || b.x > c.width || b.y < 0 || b.y > c.height) {
-        balls.splice(i, 1);
-      }
-    }
-    g.fillStyle = '#fff';
-    g.font = 'bold 13px Quicksand';
-    g.fillText(`Trúng: ${score}/${goal}`, 12, 22);
-    activeMinigameLoop = requestAnimationFrame(step);
-  }
-  activeMinigameLoop = requestAnimationFrame(step);
-}
-
-// 5. Gift Catch
-function initGiftCatch(container) {
-  const lvl = state.mgLevels.catch || 1;
-  const goal = 7 + lvl * 2;
-  container.innerHTML = `
-    <div class="text-sm font-extrabold text-amber-300 mb-1">Hứng Quà Giáng Sinh (${goal} hộp) • Cấp ${lvl}</div>
-			<canvas id="mgCatchCanvas" width="380" height="250" class="rounded-2xl bg-indigo-950 border border-slate-700 max-w-full touch-none"></canvas>
-			`;
-			const c = document.getElementById('mgCatchCanvas');
-			const g = c.getContext('2d');
-			let basketX = 155, caught = 0, won = false, spawnTick = 0;
-			let items = [];
-
-			c.addEventListener('pointermove', (e) => {
-			const rect = c.getBoundingClientRect();
-			basketX = ((e.clientX - rect.left) / rect.width) * c.width - 36;
-			});
-
-			function step() {
-			if (won) return;
-			g.clearRect(0, 0, c.width, c.height);
-			spawnTick++;
-			if (spawnTick % Math.max(22, 46 - lvl * 4) === 0) {
-			const bad = lvl >= 2 && Math.random() < 0.25;
-      items.push({ x: 24 + Math.random() * (c.width - 48), y: 10, vy: 2.2 + lvl * 0.5, bad });
-    }
-    for (let i = items.length - 1; i >= 0; i--) {
-      const it = items[i];
-      it.y += it.vy;
-      g.font = '24px sans-serif';
-      g.fillText(it.bad ? '💣' : '🎁', it.x - 12, it.y);
-      if (it.y >= c.height - 26 && it.x >= basketX && it.x <= basketX + 72) {
-			items.splice(i, 1);
-			if (it.bad) caught = Math.max(0, caught - 2);
-			else {
-			caught++;
-			if (caught >= goal) {
-			won = true;
-			rewardMinigameWin('catch', 'Hứng Quà');
-			return;
-			}
-			}
-			} else if (it.y > c.height + 20) items.splice(i, 1);
-			}
-			g.fillStyle = '#f59e0b';
-			g.beginPath(); g.roundRect(Math.max(0, Math.min(c.width - 72, basketX)), c.height - 22, 72, 12, 6); g.fill();
-			g.fillStyle = '#fff';
-			g.font = 'bold 13px Quicksand';
-			g.fillText(`Quà: ${caught}/${goal}`, 12, 22);
-			activeMinigameLoop = requestAnimationFrame(step);
-			}
-			activeMinigameLoop = requestAnimationFrame(step);
-			}
-
-			// 6. Memory Flip
-			function initMemoryFlip(container) {
-			const lvl = state.mgLevels.memory || 1;
-			const pairCount = Math.min(8, 5 + Math.floor((lvl - 1) / 2));
-			const pool = ['🎄','🎅','⛄','🔔','🎁','⭐','🦌','🍪'].slice(0, pairCount);
-			const deck = [...pool, ...pool].sort(() => Math.random() - 0.5);
-			let flipped = [], matched = [], lock = false;
-
-			container.innerHTML = `
-			<div class="text-sm font-extrabold text-amber-300 mb-2">Lật Thẻ Giáng Sinh (${pairCount} cặp) • Cấp ${lvl}</div>
-			<div id="memGrid" class="grid grid-cols-4 gap-2 w-64"></div>
-			`;
-			const grid = document.getElementById('memGrid');
-
-			function drawCards() {
-			grid.innerHTML = deck.map((icon, idx) => {
-			const open = flipped.includes(idx) || matched.includes(idx);
-			return `<button class="h-14 rounded-2xl text-2xl font-bold flex items-center justify-center border ${open ? 'bg-amber-500/30 border-amber-300' : 'bg-slate-800 hover:bg-slate-700 border-slate-600'}" data-idx="${idx}">${open ? icon : '❄️'}</button>`;
-			}).join('');
-			grid.querySelectorAll('button').forEach(btn => {
-			btn.addEventListener('click', () => {
-			if (lock) return;
-			const idx = Number(btn.dataset.idx);
-			if (flipped.includes(idx) || matched.includes(idx)) return;
-			flipped.push(idx);
-			drawCards();
-			if (flipped.length === 2) {
-			lock = true;
-			const [a, b] = flipped;
-			if (deck[a] === deck[b]) {
-			matched.push(a, b);
-			flipped = [];
-			lock = false;
-			drawCards();
-			if (matched.length === deck.length) {
-			rewardMinigameWin('memory', 'Lật Thẻ');
-			}
-			} else {
-			setTimeout(() => { flipped = []; lock = false; drawCards(); }, 650);
-			}
-			}
-			});
-			});
-			}
-			drawCards();
-			}
-
-			function showToast(msg) {
-			const box = document.getElementById('toastContainer');
-			const el = document.createElement('div');
-			el.className = 'floating-toast glass-panel border-amber-400/60 bg-slate-900/95 text-amber-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-xl';
-			el.textContent = msg;
-			box.appendChild(el);
-			setTimeout(() => el.remove(), 1700);
-			}
-
-			function mainLoop() {
-			updateSnoopyPhysics();
-
-			santaSleigh.x += santaSleigh.speed;
-			if (santaSleigh.x > W + 160) santaSleigh.x = -240;
-
-			if (Math.random() < 0.0045) {
-    shootingStars.push({
-      x: Math.random() * W * 0.8 + W * 0.1,
-      y: Math.random() * H * 0.25 + 20,
-      vx: -4.5 - Math.random() * 2.5,
-      vy: 2.2 + Math.random() * 1.8,
-      life: 1.0
-    });
-  }
   for (let i = shootingStars.length - 1; i >= 0; i--) {
     const ss = shootingStars[i];
     ss.x += ss.vx;
     ss.y += ss.vy;
-    ss.life -= 0.022;
+    ss.life -= 0.025;
     if (ss.life <= 0) shootingStars.splice(i, 1);
-			}
+  }
+}
 
-			snowflakes.forEach((sf) => {
-			sf.y += sf.vy;
-			sf.x += sf.vx + Math.sin(Date.now() * 0.0015 + sf.phase) * 0.35;
-			if (sf.y > H) {
-			sf.y = -8;
-			sf.x = Math.random() * W;
-			}
-			if (sf.x > W) sf.x = 0;
-			if (sf.x < 0) sf.x = W;
-  });
-
+function mainLoop() {
+  updateSimulation();
   renderScene();
   requestAnimationFrame(mainLoop);
 }
 
-updateHUD();
-updateQuestBadge();
 updateContextAreaButton();
+updateQuestBadge();
+updateHUD();
 renderAccountModalInfo();
-setTimeout(spawnFallenStarOutdoors, 3500);
-requestAnimationFrame(mainLoop);
-		</script>
-	</body>
+mainLoop();
+</script>
+</body>
 </html>
